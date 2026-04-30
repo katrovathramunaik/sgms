@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SGMS Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-light: #818cf8;
+            --primary-dark: #4f46e5;
+            --secondary: #10b981;
+            --accent: #f59e0b;
+            --danger: #ef4444;
+            --bg-body: #f8fafc;
+            --bg-sidebar: #0f172a;
+            --card-glass: rgba(255, 255, 255, 0.9);
+            --text-heading: #1e293b;
+            --text-sub: #64748b;
+            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.1);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: var(--bg-body);
+            color: var(--text-heading);
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar Styling */
+        .sidebar {
+            width: 280px;
+            background: var(--bg-sidebar);
+            color: #f8fafc;
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            height: 100vh;
+            left: 0;
+            top: 0;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 1000;
+        }
+
+        .sidebar-header {
+            padding: 32px 24px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), rgba(16, 185, 129, 0.1));
+        }
+
+        .logo-box {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 20px;
+            box-shadow: 0 0 20px rgba(99, 102, 241, 0.4);
+        }
+
+        .brand-name {
+            font-size: 22px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .nav-section {
+            padding: 20px 0;
+            flex: 1;
+        }
+
+        .nav-label {
+            padding: 0 24px 10px;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: #475569;
+            font-weight: 700;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 24px;
+            color: #94a3b8;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            border-left: 4px solid transparent;
+        }
+
+        .nav-item:hover {
+            background: rgba(255, 255, 255, 0.05);
+            color: #fff;
+            padding-left: 30px;
+        }
+
+        .nav-item.active {
+            background: rgba(99, 102, 241, 0.1);
+            color: #fff;
+            border-left-color: var(--primary);
+        }
+
+        .nav-item i {
+            font-size: 18px;
+            width: 24px;
+            text-align: center;
+        }
+
+        .user-block {
+            margin-top: auto;
+            padding: 24px;
+            background: rgba(0, 0, 0, 0.2);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .user-avatar {
+            width: 44px;
+            height: 44px;
+            background: #334155;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: #fff;
+            border: 2px solid #475569;
+        }
+
+        .user-info .name {
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        .user-info .role {
+            font-size: 12px;
+            color: #94a3b8;
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-left: 280px;
+            flex: 1;
+            padding: 40px;
+            position: relative;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 40px;
+        }
+
+        .greeting h1 {
+            font-size: 32px;
+            font-weight: 800;
+            color: var(--text-heading);
+            letter-spacing: -1px;
+            margin-bottom: 8px;
+        }
+
+        .greeting p {
+            color: var(--text-sub);
+            font-size: 16px;
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+
+        .stat-card {
+            background: var(--card-glass);
+            padding: 24px;
+            border-radius: 24px;
+            box-shadow: var(--shadow-md);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--primary-light);
+        }
+
+        .stat-card::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(99, 102, 241, 0.03), transparent);
+            transform: rotate(45deg);
+            transition: 0.5s;
+            pointer-events: none;
+        }
+
+        .stat-card:hover::after {
+            left: 100%;
+            top: 100%;
+        }
+
+        .stat-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        .stat-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+        }
+
+        .icon-blue {
+            background: #eff6ff;
+            color: #3b82f6;
+        }
+
+        .icon-green {
+            background: #f0fdf4;
+            color: #22c55e;
+        }
+
+        .icon-orange {
+            background: #fff7ed;
+            color: #f97316;
+        }
+
+        .icon-purple {
+            background: #f5f3ff;
+            color: #8b5cf6;
+        }
+
+        .stat-value {
+            font-size: 34px;
+            font-weight: 800;
+            margin-bottom: 4px;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: var(--text-sub);
+            font-weight: 600;
+        }
+
+        /* Two-Column Section */
+        .dashboard-body {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 32px;
+        }
+
+        .section-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title i {
+            color: var(--primary);
+        }
+
+        .data-card {
+            background: #fff;
+            border-radius: 24px;
+            box-shadow: var(--shadow-md);
+            padding: 30px;
+            margin-bottom: 32px;
+        }
+
+        /* Deadline Alerts */
+        .deadline-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .deadline-item {
+            padding: 16px;
+            border-radius: 16px;
+            background: #fff;
+            border-left: 5px solid var(--accent);
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: 0.3s;
+        }
+
+        .deadline-item:hover {
+            transform: scale(1.02);
+        }
+
+        .deadline-item.urgent {
+            border-left-color: var(--danger);
+            background: #fef2f2;
+        }
+
+        .deadline-info h4 {
+            font-size: 15px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .deadline-info span {
+            font-size: 12px;
+            color: var(--text-sub);
+        }
+
+        .deadline-date {
+            text-align: right;
+        }
+
+        .days-left {
+            display: block;
+            font-size: 13px;
+            font-weight: 800;
+        }
+
+        .urgent-text {
+            color: var(--danger);
+        }
+
+        /* Table Styling */
+        .recent-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+        }
+
+        .recent-table th {
+            text-align: left;
+            padding: 12px 16px;
+            color: var(--text-sub);
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .recent-table td {
+            padding: 16px;
+            border-bottom: 1px solid #f1f5f9;
+            font-size: 14px;
+        }
+
+        .recent-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .status-pill {
+            padding: 4px 12px;
+            border-radius: 8px;
+            font-size: 11px;
+            font-weight: 700;
+            display: inline-block;
+        }
+
+        .pill-blue {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        .pill-green {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .pill-amber {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .btn-logout {
+            background: transparent;
+            border: none;
+            color: #94a3b8;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            padding: 8px;
+            border-radius: 8px;
+            transition: 0.3s;
+        }
+
+        .btn-logout:hover {
+            color: var(--danger);
+            background: rgba(239, 68, 68, 0.1);
+        }
+
+        /* Animation */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .main-content>* {
+            animation: fadeIn 0.6s ease-out forwards;
+        }
+
+        .stats-grid>*:nth-child(1) {
+            animation-delay: 0.1s;
+        }
+
+        .stats-grid>*:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .stats-grid>*:nth-child(3) {
+            animation-delay: 0.3s;
+        }
+
+        .stats-grid>*:nth-child(4) {
+            animation-delay: 0.4s;
+        }
+
+        /* Glass Cards */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <div class="logo-box">S</div>
+            <div class="brand-name">SGMS</div>
+        </div>
+
+        <div class="nav-section">
+            <div class="nav-label">Core Navigation</div>
+            <a href="dashboard.html" class="nav-item active"><i class="fas fa-home"></i> Dashboard</a>
+            <div id="dynamicLinks"></div>
+        </div>
+
+        <div class="user-block">
+            <div class="user-avatar" id="userInitial">U</div>
+            <div class="user-info">
+                <div class="name" id="userNameLabel">User Name</div>
+                <div class="role" id="userRoleLabel">Role</div>
+            </div>
+            <button onclick="logout()" class="btn-logout" title="Logout"><i class="fas fa-sign-out-alt"></i></button>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <div class="header">
+            <div class="greeting">
+                <h1 id="welcomeText">Welcome back, Admin</h1>
+                <p>Here's what's happening with event proposals today.</p>
+            </div>
+            <div class="header-actions">
+                <!-- Space for global search or notifications -->
+            </div>
+        </div>
+
+        <!-- Quick Stats for the Role -->
+        <div class="stats-grid" id="statsGrid">
+            <!-- Will be populated by JS -->
+            <div class="stat-card">
+                <div class="stat-header">
+                    <div class="stat-icon icon-blue"><i class="fas fa-file-alt"></i></div>
+                </div>
+                <div class="stat-value">--</div>
+                <div class="stat-label">Loading stats...</div>
+            </div>
+        </div>
+
+        <div class="dashboard-body">
+            <!-- Left: Activity/Proposed Events -->
+            <div class="main-data">
+                <div class="section-title"><i class="fas fa-bolt"></i> Recent Active Proposals</div>
+                <div class="data-card">
+                    <table class="recent-table">
+                        <thead>
+                            <tr>
+                                <th>Event Name</th>
+                                <th>Club / Board</th>
+                                <th>Type</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="recentProposalsTable">
+                            <!-- Populated by JS -->
+                            <tr>
+                                <td colspan="4" style="text-align:center; padding:40px;">Fetching recent activity...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Right: Deadlines & Quick Links -->
+            <div class="side-data">
+                <div class="section-title"><i class="fas fa-clock"></i> 🚨 Upcoming Deadlines</div>
+                <div class="data-card glass-panel" id="deadlineCard">
+                    <div class="deadline-list" id="deadlineList">
+                        <p style="text-align:center; color:var(--text-sub); font-size:13px;">No upcoming deadlines.</p>
+                    </div>
+                </div>
+
+                <div class="section-title"><i class="fas fa-link"></i> Quick Actions</div>
+                <div class="data-card" id="quickActions" style="padding: 20px;">
+                    <!-- Role based quick actions like "Create New" or "Download Reports" -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/dashboard.js"></script>
+    <script>
+        function logout() {
+            sessionStorage.clear();
+            window.location.href = "login.html";
+        }
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Board Details</title>
+    <style>
+        :root {
+            --primary: #1a237e;
+            --secondary: #5665c0;
+            --accent: #ffb300;
+            --text-dark: #333;
+            --text-light: #666;
+            --bg-light: #f8f9fa;
+            --card-bg: #ffffff;
+            --success: #28a745;
+            --info: #17a2b8;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* HEADER */
+        .header {
+            background-color: var(--card-bg);
+            border-bottom: 2px solid var(--secondary);
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 28px;
+            color: var(--primary);
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .header-links {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .back-link {
+            text-decoration: none;
+            color: var(--secondary);
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .back-link:hover {
+            color: var(--primary);
+        }
+
+        .login-btn {
+            background-color: var(--secondary);
+            color: white !important;
+            padding: 10px 25px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+
+        .login-btn:hover {
+            background-color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        /* HERO / INTRO */
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        .hero p {
+            max-width: 800px;
+            margin: 0 auto;
+            font-size: 18px;
+            opacity: 0.95;
+            line-height: 1.8;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            color: var(--primary);
+            font-size: 28px;
+            margin-bottom: 40px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            width: 60px;
+            height: 3px;
+            background-color: var(--secondary);
+            display: block;
+            margin: 10px auto 0;
+        }
+
+        /* STATS */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 60px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 30px 20px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            border-bottom: 4px solid var(--secondary);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .stat-icon {
+            font-size: 32px;
+            margin-bottom: 10px;
+            color: var(--secondary);
+            display: block;
+        }
+
+        .stat-number {
+            font-size: 36px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            color: var(--text-light);
+            font-size: 15px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* GRIDS & CARDS */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            border-left: 5px solid var(--secondary);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .card-content {
+            padding: 25px;
+            flex-grow: 1;
+        }
+
+        .card h3 {
+            color: var(--primary);
+            margin-top: 0;
+            font-size: 20px;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .card-icon {
+            font-size: 24px;
+        }
+
+        .card p {
+            color: var(--text-light);
+            font-size: 15px;
+            margin-bottom: 20px;
+        }
+
+        .card-meta {
+            font-size: 13px;
+            color: #888;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .badge {
+            background: #eef1fc;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            color: var(--primary);
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+
+        .badge.upcoming {
+            background: #e8f5e9;
+            color: var(--success);
+        }
+
+        .badge.running {
+            background: #e3f2fd;
+            color: var(--info);
+        }
+
+        .badge.past {
+            background: #f5f5f5;
+            color: #777;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 8px 20px;
+            background: var(--light-bg);
+            color: var(--primary);
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: 600;
+            font-size: 14px;
+            transition: background 0.3s, color 0.3s;
+            border: 1px solid #ddd;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .btn:hover {
+            background: var(--secondary);
+            color: white;
+            border-color: var(--secondary);
+        }
+
+        /* CAROUSEL / SINGLE EVENT STYLE */
+        .running-event-container {
+            margin-bottom: 60px;
+        }
+
+        .running-event-card {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 4px 20px rgba(86, 101, 192, 0.15);
+            border: 2px solid var(--secondary);
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .running-event-card::before {
+            content: 'LIVE NOW';
+            position: absolute;
+            top: 20px;
+            right: -30px;
+            background: #dc3545;
+            color: white;
+            padding: 5px 40px;
+            transform: rotate(45deg);
+            font-size: 12px;
+            font-weight: bold;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        /* FACULTY */
+        .faculty-section {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            margin-bottom: 40px;
+            border-left: 5px solid var(--primary);
+        }
+
+        .faculty-icon {
+            font-size: 50px;
+            background: var(--light-bg);
+            width: 100px;
+            height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            border: 2px solid #ddd;
+        }
+
+        .faculty-info h3 {
+            margin: 0 0 5px 0;
+            color: var(--primary);
+            font-size: 24px;
+        }
+
+        .faculty-info h4 {
+            margin: 0 0 10px 0;
+            color: var(--secondary);
+            font-size: 16px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .faculty-info p {
+            margin: 5px 0;
+            color: var(--text-light);
+            font-size: 15px;
+        }
+
+        .faculty-info a {
+            color: var(--secondary);
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            margin-top: 10px;
+        }
+
+        .faculty-info a:hover {
+            text-decoration: underline;
+        }
+
+        /* UTILS */
+        .empty-state {
+            text-align: center;
+            padding: 30px;
+            background: white;
+            border-radius: 12px;
+            color: var(--text-light);
+            font-style: italic;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            grid-column: 1 / -1;
+            border: 1px dashed #ccc;
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .faculty-section {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .running-event-card::before {
+                right: -40px;
+                padding: 5px 50px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="header">
+        <h1 id="pageTitle">⚙️ Board</h1>
+        <div class="header-links">
+            <a href="index.html" class="back-link">← Back to Home</a>
+            <a href="login.html" class="login-btn">Login</a>
+        </div>
+    </header>
+
+    <section class="hero">
+        <p id="boardIntro">Welcome to the board.</p>
+    </section>
+
+    <div class="container">
+
+        <!-- STATISTICS -->
+        <div class="stats-grid" id="statsContainer">
+            <!-- Dynamic Content -->
+        </div>
+
+        <!-- CLUBS -->
+        <h2 class="section-title">Clubs Under This Board</h2>
+        <div class="grid" id="clubsContainer">
+            <!-- Dynamic Content -->
+        </div>
+
+        <!-- CURRENT EVENT -->
+        <h2 class="section-title">Currently Running Event</h2>
+        <div class="running-event-container" id="runningEventContainer">
+            <div class="empty-state">Loading events...</div>
+        </div>
+
+        <!-- UPCOMING EVENTS -->
+        <h2 class="section-title">Upcoming Events</h2>
+        <div class="grid" id="upcomingEventsContainer">
+            <!-- Dynamic Content -->
+        </div>
+
+        <!-- PAST EVENTS -->
+        <h2 class="section-title">Past Events</h2>
+        <div class="grid" id="pastEventsContainer">
+            <!-- Dynamic Content -->
+        </div>
+
+        <!-- FACULTY COORDINATOR -->
+        <h2 class="section-title">Faculty Advisor</h2>
+        <div class="faculty-section" id="facultyContainer">
+            <!-- Dynamic Content -->
+        </div>
+
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", async function () {
+
+            // ================== DATA CONFIGURATION ==================
+            const boardDetails = {
+                'Technical Board': {
+                    id: 1,
+                    icon: '⚙️',
+                    intro: 'The Technical Board promotes innovation, programming skills, and technical research among students. It organizes hackathons, coding contests, robotics competitions, and technical workshops.',
+                    stats: [
+                        { icon: '📈', number: '25+', label: 'Events Conducted' },
+                        { icon: '🚀', number: '3', label: 'Active Clubs' },
+                        { icon: '👥', number: '1200+', label: 'Participants' }
+                    ],
+                    clubs: [
+                        { name: 'Programming Club', icon: '💻', desc: 'Focuses on competitive programming, data structures, algorithms, and logic building.' },
+                        { name: 'Techno Crats', icon: '🤖', desc: 'The robotics and hardware club. Builds drones, rovers, and IoT-based solutions.' },
+                        { name: 'Mavericks – Machine Learning Society', icon: '🧠', desc: 'Explores AI, ML, Deep Learning, and Data Science. Conducts research reading groups.' }
+                    ],
+                    faculty: { name: 'Dr. Anil Kumar', email: 'anil@iiitg.ac.in' },
+                    aliases: ['Programming Club', 'Techno Crats', 'Mavericks- The Machine Learning Society', 'Mavericks – Machine Learning Society']
+                },
+                'Cultural Board': {
+                    id: 2,
+                    icon: '🎭',
+                    intro: 'The Cultural Board promotes creativity, artistic expression, and cultural engagement among students through music, dance, drama, and literary activities.',
+                    stats: [
+                        { icon: '🎉', number: '30+', label: 'Cultural Events' },
+                        { icon: '🎪', number: '9', label: 'Active Clubs' },
+                        { icon: '👏', number: '1500+', label: 'Participants' }
+                    ],
+                    clubs: [
+                        { name: 'Dance Club', icon: '💃', desc: 'Organizes dance workshops, flash mobs, and choreographs for cultural fests.' },
+                        { name: 'Photography Club', icon: '📷', desc: 'Captures the vibrant college life, covers events, and holds photo exhibitions.' },
+                        { name: 'Music Club', icon: '🎵', desc: 'Brings together vocalists and instrumentalists for jam sessions and concerts.' },
+                        { name: 'Movie Club', icon: '🎬', desc: 'Screens classic movies, documentaries, and discusses cinema.' },
+                        { name: 'Literary Club', icon: '✍️', desc: 'Conducts debates, poetry reading, and creative writing contests.' },
+                        { name: 'Quiz Club', icon: '❓', desc: 'Hosts exciting intra-college and open quizzes on diverse topics.' },
+                        { name: 'Drama Club', icon: '🎭', desc: 'Performs stage plays, street plays (Nukkad Natak), and dramatic acts.' },
+                        { name: 'Fine Arts Club', icon: '🎨', desc: 'Promotes sketching, painting, crafts, and decorates the campus for fests.' },
+                        { name: 'Reading Club', icon: '📚', desc: 'Organizes book discussions, reading circles, and literature reviews.' }
+                    ],
+                    faculty: { name: 'Dr. Anil Kumar', email: 'anil@iiitg.ac.in' },
+                    aliases: ['Dance Club', 'Photography Club', 'Music Club', 'Movie Club', 'Literary Club', 'Quiz Club', 'Drama Club', 'Fine Arts Club', 'Reading Club']
+                },
+                'Sports Board': {
+                    id: 3,
+                    icon: '🏆',
+                    intro: 'The Sports Board promotes physical fitness, teamwork, and sportsmanship by organizing tournaments, competitions, and training programs.',
+                    stats: [
+                        { icon: '🏅', number: '20+', label: 'Tournaments' },
+                        { icon: '⚽', number: '2', label: 'Sports Clubs' },
+                        { icon: '🏃', number: '800+', label: 'Participants' }
+                    ],
+                    clubs: [
+                        { name: 'Outdoor Club', icon: '🏏', desc: 'Manages cricket, football, athletics, volleyball, basketball, and more.' },
+                        { name: 'Indoor Club', icon: '🏓', desc: 'Oversees badminton, table tennis, chess, carrom, and other indoor games.' }
+                    ],
+                    faculty: { name: 'Dr. Anil Kumar', email: 'anil@iiitg.ac.in' },
+                    aliases: ['Outdoor Club', 'Indoor Club']
+                },
+                'Welfare Board': {
+                    id: 4,
+                    icon: '🤝',
+                    intro: 'The Welfare Board focuses on student well-being, community service, environmental awareness, and social responsibility initiatives.',
+                    stats: [
+                        { icon: '❤️', number: '15', label: 'Welfare Programs' },
+                        { icon: '🌱', number: '3', label: 'Active Clubs' },
+                        { icon: '🤲', number: '500+', label: 'Volunteers' }
+                    ],
+                    clubs: [
+                        { name: 'Eco & Outreach Club', icon: '🌍', desc: 'Organizes plantation drives, cleanups, and rural educational outreach.' },
+                        { name: 'Health Club', icon: '⚕️', desc: 'Promotes mental and physical health via blood donation camps and yoga.' },
+                        { name: "Girls' Empowerment Group (GEG)", icon: '👩‍🎓', desc: 'Empowers female students through workshops, talks, and mentorship.' }
+                    ],
+                    faculty: { name: 'Dr. Anil Kumar', email: 'anil@iiitg.ac.in' },
+                    aliases: ['Eco & Outreach Club', 'Health Club', "Girls' Empowerment Group (GEG)"]
+                }
+            };
+
+            // ================== INIT LOGIC ==================
+            const urlParams = new URLSearchParams(window.location.search);
+            const boardNameParam = urlParams.get('name');
+            const boardName = boardNameParam && boardDetails[boardNameParam] ? boardNameParam : 'Technical Board';
+            const board = boardDetails[boardName];
+
+            // Add back-to-dashboard link if user is logged in
+            const loggedInRole = sessionStorage.getItem("role");
+            const headerLinks = document.querySelector('.header-links');
+            if (loggedInRole) {
+                const dashLink = document.createElement('a');
+                dashLink.href = 'dashboard.html';
+                dashLink.className = 'back-link';
+                dashLink.style.marginRight = '10px';
+                dashLink.innerText = '← My Dashboard';
+                headerLinks.insertBefore(dashLink, headerLinks.firstChild);
+            }
+
+            // 1. UPDATE STATIC HEADER AND INTRO
+            document.title = boardName;
+            document.getElementById('pageTitle').innerText = `${board.icon} ${boardName}`;
+            document.getElementById('boardIntro').innerText = board.intro;
+
+            // 2. RENDER STATS
+            document.getElementById('statsContainer').innerHTML = board.stats.map(s => `
+                <div class="stat-card">
+                    <span class="stat-icon">${s.icon}</span>
+                    <div class="stat-number">${s.number}</div>
+                    <div class="stat-label">${s.label}</div>
+                </div>
+            `).join('');
+
+            // 3. RENDER CLUBS
+            document.getElementById('clubsContainer').innerHTML = board.clubs.map(c => `
+                <div class="card">
+                    <div class="card-content">
+                        <h3><span class="card-icon">${c.icon}</span> ${c.name}</h3>
+                        <p>${c.desc}</p>
+                    </div>
+                </div>
+            `).join('');
+
+            // 4. RENDER FACULTY
+            document.getElementById('facultyContainer').innerHTML = `
+                <div class="faculty-icon">👨‍🏫</div>
+                <div class="faculty-info">
+                    <h4>Faculty Coordinator</h4>
+                    <h3>${board.faculty.name}</h3>
+                    <p>Department of Computer Science</p>
+                    <a href="mailto:${board.faculty.email}">✉️ ${board.faculty.email}</a>
+                </div>
+            `;
+
+            // ================== FETCH APPROVED EVENTS FROM BACKEND ==================
+            let approvedEvents = [];
+            try {
+                const userId = sessionStorage.getItem("userId") || "1";
+                const res = await fetch(`http://127.0.0.1:8080/api/events/public?boardId=${board.id}`);
+                if (res.ok) {
+                    const allEvents = await res.json();
+                    // Only show APPROVED (or further along) events on the public board page
+                    approvedEvents = allEvents.filter(e =>
+                        e.status === 'APPROVED' ||
+                        e.status && e.status.startsWith('SETTLEMENT') ||
+                        e.status === 'COMPLETED'
+                    );
+                }
+            } catch (err) {
+                console.warn("Could not fetch events from backend:", err);
+            }
+
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+
+            const runningEvents = [];
+            const upcomingEvents = [];
+            const pastEvents = [];
+
+            approvedEvents.forEach(e => {
+                const clubName = e.club ? e.club.name : '';
+                if (!board.aliases.includes(clubName)) return; // only show this board's events
+
+                if (e.eventDate) {
+                    const eDate = new Date(e.eventDate);
+                    eDate.setHours(0, 0, 0, 0);
+                    if (eDate < today) pastEvents.push(e);
+                    else if (eDate > today) upcomingEvents.push(e);
+                    else runningEvents.push(e);
+                } else {
+                    upcomingEvents.push(e);
+                }
+            });
+
+            // 5. RENDER RUNNING EVENTS
+            const runningContainer = document.getElementById("runningEventContainer");
+            if (runningEvents.length > 0) {
+                runningContainer.innerHTML = runningEvents.map(e => `
+                    <div class="running-event-card">
+                        <span class="badge running">${e.club ? e.club.name : 'General'}</span>
+                        <h3 style="margin-top:0; color:var(--primary); font-size:24px;">${e.title}</h3>
+                        <p style="color:#555; font-size:16px; margin-bottom:15px; max-width:800px;">${e.description || 'Join us for this amazing event currently happening!'}</p>
+                        <div class="card-meta" style="font-size:15px; font-weight:600; color:#333;">
+                            <span>📅 Today, ${e.eventDate}</span>
+                            <span>📍 ${e.venue || 'TBD'}</span>
+                            <span>👥 ${e.expectedParticipants || '?'} expected participants</span>
+                        </div>
+                    </div>
+                `).join('');
+            } else {
+                runningContainer.innerHTML = `<div class="empty-state">No currently running events.</div>`;
+            }
+
+            // 6. RENDER UPCOMING EVENTS
+            const upcomingContainer = document.getElementById("upcomingEventsContainer");
+            if (upcomingEvents.length > 0) {
+                upcomingContainer.innerHTML = upcomingEvents.map(e => `
+                    <div class="card">
+                        <div class="card-content">
+                            <span class="badge upcoming">${e.club ? e.club.name : 'General'}</span>
+                            <h3>${e.title}</h3>
+                            <div class="card-meta">
+                                <span>📅 ${e.eventDate}</span>
+                                <span>📍 ${e.venue || 'TBD'}</span>
+                            </div>
+                            <p>${e.description || 'Upcoming event. Stay tuned for more details!'}</p>
+                            <div class="card-meta">
+                                <span>👥 ${e.expectedParticipants || '?'} expected</span>
+                                <span>💰 Budget: ₹${(e.budgetRequired || 0).toLocaleString()}</span>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            } else {
+                upcomingContainer.innerHTML = `<div class="empty-state" style="grid-column: 1 / -1;">No upcoming events scheduled at the moment.</div>`;
+            }
+
+            // 7. RENDER PAST EVENTS
+            const pastContainer = document.getElementById("pastEventsContainer");
+            if (pastEvents.length > 0) {
+                pastContainer.innerHTML = pastEvents.map(e => `
+                    <div class="card" style="opacity: 0.85; border-left-color: #999;">
+                        <div class="card-content">
+                            <span class="badge past">${e.club ? e.club.name : 'General'}</span>
+                            <h3 style="color:#555;">${e.title}</h3>
+                            <div class="card-meta">
+                                <span>📅 ${e.eventDate}</span>
+                                <span>📍 ${e.venue || 'TBD'}</span>
+                            </div>
+                            <p>${e.description || 'A successful event completed in the past.'}</p>
+                        </div>
+                    </div>
+                `).join('');
+            } else {
+                pastContainer.innerHTML = `<div class="empty-state" style="grid-column: 1 / -1;">No past events recorded in the system.</div>`;
+            }
+        });
+    </script>
+</body>
+
+</html>

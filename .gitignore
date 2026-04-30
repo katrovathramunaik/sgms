@@ -1,0 +1,36 @@
+# Maven build outputs
+backend/target/
+backend/.mvn/wrapper/maven-wrapper.jar
+
+# IDE files
+.idea/
+*.iml
+.vscode/settings.json
+*.class
+*.log
+
+# Environment / secrets
+backend/src/main/resources/application-local.properties
+
+# Compiled output
+*.jar
+*.war
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Test outputs
+test_out.txt
+test_out2.txt
+test_output.txt
+test_run.log
+boot.log
+compile_output.txt
+err.json
+hist3.json
+events.txt
+
+# Python cache
+__pycache__/
+*.pyc

@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Event Proposal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #4F46E5;
+            --secondary: #6366F1;
+            --accent: #F59E0B;
+            --text-dark: #1F2937;
+            --text-light: #6B7280;
+            --bg-light: #F3F4F6;
+            --card-bg: #FFFFFF;
+            --success: #10B981;
+            --danger: #EF4444;
+            --prelim-color: #3B82F6;
+            --final-color: #10B981;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+        }
+
+        .header {
+            background-color: var(--card-bg);
+            border-bottom: 2px solid var(--secondary);
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .header h1 {
+            color: var(--primary);
+            margin: 0;
+            font-size: 24px;
+        }
+
+        .btn-back {
+            text-decoration: none;
+            color: white;
+            background-color: var(--secondary);
+            padding: 8px 16px;
+            border-radius: 5px;
+            font-weight: 600;
+            font-size: 14px;
+            transition: background 0.3s;
+        }
+
+        .btn-back:hover {
+            background-color: var(--primary);
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .stage-banner {
+            border-radius: 10px;
+            padding: 18px 24px;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            font-size: 14px;
+            line-height: 1.6;
+            transition: all 0.3s;
+        }
+
+        .stage-banner.prelim {
+            background: linear-gradient(135deg, #EFF6FF, #DBEAFE);
+            border-left: 5px solid var(--prelim-color);
+        }
+
+        .stage-banner.final {
+            background: linear-gradient(135deg, #F0FDF4, #DCFCE7);
+            border-left: 5px solid var(--final-color);
+        }
+
+        .stage-banner .icon {
+            font-size: 28px;
+            flex-shrink: 0;
+        }
+
+        .stage-banner strong {
+            display: block;
+            font-size: 16px;
+            margin-bottom: 4px;
+        }
+
+        /* Proposal type selector */
+        .type-selector {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 28px;
+        }
+
+        .type-card {
+            flex: 1;
+            border: 2px solid #E5E7EB;
+            border-radius: 10px;
+            padding: 18px;
+            cursor: pointer;
+            transition: all 0.25s;
+            text-align: center;
+            background: white;
+        }
+
+        .type-card:hover {
+            border-color: var(--secondary);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .type-card.selected-prelim {
+            border-color: var(--prelim-color);
+            background: #EFF6FF;
+        }
+
+        .type-card.selected-final {
+            border-color: var(--final-color);
+            background: #F0FDF4;
+        }
+
+        .type-card .type-icon {
+            font-size: 30px;
+            margin-bottom: 8px;
+        }
+
+        .type-card h3 {
+            margin: 0 0 6px;
+            font-size: 15px;
+        }
+
+        .type-card p {
+            margin: 0;
+            font-size: 12px;
+            color: var(--text-light);
+        }
+
+        .form-card {
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            border-top: 5px solid var(--secondary);
+        }
+
+        .form-card.prelim-theme {
+            border-top-color: var(--prelim-color);
+        }
+
+        .form-card.final-theme {
+            border-top-color: var(--final-color);
+        }
+
+        .form-title {
+            text-align: center;
+            color: var(--primary);
+            margin-top: 0;
+            font-size: 24px;
+        }
+
+        .club-subtitle {
+            text-align: center;
+            color: var(--secondary);
+            font-size: 16px;
+            margin-bottom: 30px;
+            font-weight: 600;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 15px;
+            font-family: inherit;
+            box-sizing: border-box;
+            transition: border-color 0.3s;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--secondary);
+            box-shadow: 0 0 0 3px rgba(86, 101, 192, 0.1);
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 20px;
+        }
+
+        .form-row .form-group {
+            flex: 1;
+        }
+
+        .section-divider {
+            border: none;
+            border-top: 2px dashed #E5E7EB;
+            margin: 28px 0;
+        }
+
+        .section-label {
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--text-light);
+            margin-bottom: 16px;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 14px;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: background 0.3s, transform 0.2s;
+        }
+
+        .btn-submit:hover {
+            background-color: var(--secondary);
+            transform: translateY(-2px);
+        }
+
+        .btn-submit.final-btn {
+            background-color: var(--final-color);
+        }
+
+        .btn-submit.final-btn:hover {
+            background-color: #059669;
+        }
+
+        .budget-row,
+        .schedule-row {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 10px;
+            align-items: center;
+        }
+
+        .budget-row input,
+        .schedule-row input {
+            flex: 1;
+        }
+
+        .btn-add-row {
+            background-color: var(--secondary);
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .deadline-info {
+            background: #FFF7ED;
+            border: 1px solid #FDBA74;
+            border-radius: 6px;
+            padding: 10px 14px;
+            font-size: 13px;
+            color: #92400E;
+            margin-bottom: 16px;
+        }
+
+        .prelim-linked-select {
+            background: #F0FDF4;
+            border: 1px solid #86EFAC;
+            border-radius: 6px;
+            padding: 12px 16px;
+            margin-bottom: 20px;
+        }
+
+        .prelim-linked-select label {
+            color: #166534;
+            font-weight: 600;
+            margin-bottom: 8px;
+            display: block;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="header">
+        <h1>Event Proposal System</h1>
+        <a href="dashboard.html" class="btn-back">← Back to Dashboard</a>
+    </header>
+
+    <div class="container">
+        <!-- Proposal Type Selector -->
+        <div id="typeSelectorWrapper">
+            <div class="type-selector">
+                <div class="type-card selected-prelim" id="cardPrelim" onclick="selectType('PRELIMINARY')">
+                    <div class="type-icon">🔵</div>
+                    <h3>Preliminary Proposal</h3>
+                    <p>Stage 1 – Submit basic idea, objectives &amp; deadline. Obtain permission to plan.</p>
+                </div>
+                <div class="type-card" id="cardFinal" onclick="selectType('FINAL')">
+                    <div class="type-icon">🟢</div>
+                    <h3>Final Proposal</h3>
+                    <p>Stage 2 – Full details with budget, schedule &amp; execution plan. Requires approved Preliminary.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Stage Banner -->
+        <div class="stage-banner prelim" id="stageBanner">
+            <span class="icon">🔵</span>
+            <div>
+                <strong>Preliminary Proposal — Stage 1</strong>
+                Describe the basic idea, objectives, and set a deadline for the final proposal. Once approved, you can
+                proceed with sponsor collection and budget preparation.
+            </div>
+        </div>
+
+        <div class="form-card prelim-theme" id="formCard">
+            <h2 class="form-title" id="formTitle">📝 Submit Preliminary Proposal</h2>
+            <div id="clubDisplay" class="club-subtitle">Loading...</div>
+
+            <!-- Final Proposal: Linked Preliminary Selector -->
+            <div id="linkedPrelimSection" class="prelim-linked-select hidden">
+                <label>🔗 Linked Approved Preliminary Proposal <span style="color:red">*</span></label>
+                <select id="linkedPrelimId" class="form-control">
+                    <option value="">-- Select Approved Preliminary Proposal --</option>
+                </select>
+                <div id="deadlineInfo" class="deadline-info hidden"></div>
+            </div>
+
+            <div class="form-group">
+                <label>Event Title <span style="color:red">*</span></label>
+                <input type="text" id="title" class="form-control" placeholder="e.g., Annual Tech Hackathon" required>
+            </div>
+
+            <div class="form-group">
+                <label>Event Description <span style="color:red">*</span></label>
+                <textarea id="description" class="form-control"
+                    placeholder="Provide a brief overview of the event, its purpose, and expected outcomes."
+                    required></textarea>
+            </div>
+
+            <!-- Preliminary-only fields -->
+            <div id="prelimFields">
+                <div class="form-group">
+                    <label>Objectives <span style="color:red">*</span></label>
+                    <textarea id="objectives" class="form-control"
+                        placeholder="List the key objectives of this event..."></textarea>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Event Start Date</label>
+                        <input type="date" id="eventDate" class="form-control">
+                    </div>
+                    <div class="form-group">
+                        <label>Event End Date <span style="color:var(--text-muted); font-size:11px;">(leave blank if
+                                single day)</span></label>
+                        <input type="date" id="eventEndDate" class="form-control">
+                    </div>
+                    <div class="form-group">
+                        <label>Final Proposal Deadline <span style="color:red">*</span></label>
+                        <input type="date" id="finalProposalDeadline" class="form-control">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Approximate Venue</label>
+                        <input type="text" id="venue" class="form-control" placeholder="e.g., Main Auditorium">
+                    </div>
+                    <div class="form-group">
+                        <label>Expected Participants</label>
+                        <input type="number" id="participants" class="form-control" placeholder="e.g., 150">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Funding Requirements / Advance Fund Request</label>
+                    <textarea id="fundingRequirements" class="form-control"
+                        placeholder="e.g., Advance Fund Request: Rs 5000, SAC overnight usage..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Supporting Documents Link</label>
+                    <input type="text" id="documentLink" class="form-control"
+                        placeholder="Google Drive Link (Optional)">
+                </div>
+            </div>
+
+            <!-- Final-only fields -->
+            <div id="finalFields" class="hidden">
+                <hr class="section-divider">
+                <div class="section-label">📅 Event Details</div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Event Start Date <span style="color:red">*</span></label>
+                        <input type="date" id="finalEventDate" class="form-control">
+                    </div>
+                    <div class="form-group">
+                        <label>Event End Date <span style="color:var(--text-muted); font-size:11px;">(leave blank if
+                                single day)</span></label>
+                        <input type="date" id="finalEventEndDate" class="form-control">
+                    </div>
+                    <div class="form-group">
+                        <label>Venue <span style="color:red">*</span></label>
+                        <input type="text" id="finalVenue" class="form-control" placeholder="e.g., SAC Main Hall">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Event Objectives</label>
+                    <textarea id="finalObjectives" class="form-control"
+                        placeholder="Refined objectives for the final proposal..."></textarea>
+                </div>
+
+                <hr class="section-divider">
+                <div class="section-label">💰 Budget</div>
+
+                <div class="form-group" id="budgetSection">
+                    <label>Item-wise Estimated Budget <span style="color:red">*</span></label>
+                    <div id="budgetContainer">
+                        <div class="budget-row">
+                            <input type="text" class="form-control item-name"
+                                placeholder="Item Name (e.g. Sound System)" required>
+                            <input type="text" class="form-control item-desc" placeholder="Description">
+                            <input type="number" class="form-control item-amount" placeholder="Amount (₹)" required>
+                        </div>
+                    </div>
+                    <button type="button" class="btn-add-row" onclick="addBudgetRow()">+ Add Budget Item</button>
+                </div>
+
+                <div class="form-row" style="display: flex; gap: 16px; margin-bottom: 12px;">
+                    <div class="form-group" style="flex: 1;">
+                        <label>Institute Funds Requested (₹)</label>
+                        <input type="number" id="instituteFunds" class="form-control" placeholder="0" oninput="updateBudgetTotal()">
+                    </div>
+                    <div class="form-group" style="flex: 1;">
+                        <label>Sponsor Funds (₹)</label>
+                        <input type="number" id="sponsorFunds" class="form-control" placeholder="0" oninput="updateBudgetTotal()">
+                    </div>
+                    <div class="form-group" style="flex: 1;">
+                        <label>Other Funds (e.g. Collections) (₹)</label>
+                        <input type="number" id="otherFunds" class="form-control" placeholder="0" oninput="updateBudgetTotal()">
+                    </div>
+                </div>
+
+                <!-- Live Total Event Budget -->
+                <div id="budgetTotalBox" style="background:linear-gradient(135deg,#0f172a 0%,#1e293b 100%); color:#fff; padding:16px 20px; border-radius:12px; margin-bottom:16px; display:flex; justify-content:space-between; align-items:center; box-shadow:0 4px 12px -4px rgba(15,23,42,0.3);">
+                    <div>
+                        <div style="font-size:11px; font-weight:700; text-transform:uppercase; color:#94a3b8; letter-spacing:0.8px;">Total Event Budget</div>
+                        <div style="font-size:11px; color:#cbd5e1; margin-top:2px;">Institute + Sponsor + Other Funds</div>
+                    </div>
+                    <div id="budgetTotalAmount" style="font-size:26px; font-weight:800; letter-spacing:-0.3px; font-variant-numeric:tabular-nums;">₹0</div>
+                </div>
+
+                <div
+                    style="background:#ede9fe; padding:12px 14px; border-radius:8px; border-left:4px solid #8b5cf6; margin-bottom:16px;">
+                    <div class="form-group" style="margin-bottom:0;">
+                        <label style="color:#4c1d95;">Advance Amount Requested (₹) <span
+                                style="font-weight:400; font-size:12px; color:#5b21b6;">(Separate from Event
+                                Budget)</span></label>
+                        <input type="number" id="advanceRequested" class="form-control" placeholder="0"
+                            style="max-width:300px;">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Sponsor Information</label>
+                    <textarea id="sponsorInfo" class="form-control"
+                        placeholder="Sponsor names, amounts, MoU details, etc."></textarea>
+                </div>
+
+                <hr class="section-divider">
+                <div class="section-label">📋 Schedule</div>
+
+                <div class="form-group" id="scheduleSection">
+                    <label>Event Schedule <span style="color:red">*</span></label>
+                    <div
+                        style="display:flex; gap:10px; margin-bottom:6px; font-size:12px; font-weight:700; color:var(--text-muted); padding:0 4px;">
+                        <span style="width:60px;">Day</span>
+                        <span style="flex:2;">Sub-event Name</span>
+                        <span style="flex:1;">Timing</span>
+                        <span style="flex:1;">Venue</span>
+                        <span style="width:36px;"></span>
+                    </div>
+                    <div id="scheduleContainer">
+                        <div class="schedule-row"
+                            style="display: flex; gap: 10px; margin-bottom: 10px; align-items: center;">
+                            <input type="number" class="form-control schedule-day" placeholder="1" min="1"
+                                style="width:60px; flex:none;" value="1">
+                            <input type="text" class="form-control schedule-name" placeholder="Sub-event Name"
+                                style="flex:2;" required>
+                            <input type="text" class="form-control schedule-timing" placeholder="e.g. 10:00–11:00"
+                                style="flex:1;" required>
+                            <input type="text" class="form-control schedule-venue" placeholder="Venue" style="flex:1;"
+                                required>
+                        </div>
+                    </div>
+                    <button type="button" class="btn-add-row" onclick="addScheduleRow()">+ Add Schedule Item</button>
+                </div>
+
+                <div class="form-group">
+                    <label>Resources Required</label>
+                    <textarea id="resources" class="form-control"
+                        placeholder="e.g., 50 Chairs, PA System, 2 Projectors..."></textarea>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Expected Participants <span style="color:red">*</span></label>
+                        <input type="number" id="finalParticipants" class="form-control" placeholder="e.g., 150"
+                            required>
+                    </div>
+                    <div class="form-group">
+                        <label>Supporting Documents Link</label>
+                        <input type="text" id="finalDocumentLink" class="form-control" placeholder="Google Drive Link">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Funding Requirements</label>
+                    <textarea id="finalFundingRequirements" class="form-control"
+                        placeholder="Final funding plan details..."></textarea>
+                </div>
+            </div>
+
+            <button class="btn-submit" id="submitBtn" onclick="submitProposal()">Submit Preliminary Proposal for
+                Approval</button>
+        </div>
+    </div>
+
+    <script src="js/proposal.js"></script>
+    <script>
+        // On page load, check for URL params to auto-select type/linked preliminary
+        document.addEventListener("DOMContentLoaded", async function () {
+            const urlParams = new URLSearchParams(window.location.search);
+            const typeParam = urlParams.get('proposalType');
+            const prelimIdParam = urlParams.get('prelimId');
+            const editId = urlParams.get('editId');
+
+            const userClub = sessionStorage.getItem('club');
+            const clubDisplay = document.getElementById('clubDisplay');
+            if (clubDisplay && userClub) clubDisplay.innerText = "For: " + userClub;
+
+            if (editId) {
+                // Edit/resubmit mode
+                document.getElementById('typeSelectorWrapper').style.display = 'none';
+                document.querySelector('.form-title').innerText = "📝 Edit & Resubmit Proposal";
+                document.getElementById('submitBtn').innerText = "Save & Re-Submit";
+                document.getElementById('submitBtn').onclick = () => updateProposal(editId);
+
+                try {
+                    let res = await fetch(`http://127.0.0.1:8080/api/events/${editId}`);
+                    let p = await res.json();
+                    let pType = (p.proposalType || 'PRELIMINARY').toUpperCase();
+                    selectType(pType, true);
+                    prefillForm(p);
+                } catch (e) {
+                    console.error("Error loading event for edit:", e.message);
+                }
+                return;
+            }
+
+            if (typeParam === 'FINAL') {
+                selectType('FINAL', true);
+                await loadApprovedPreliminaries();
+                if (prelimIdParam) {
+                    document.getElementById('linkedPrelimId').value = prelimIdParam;
+                    onLinkedPrelimChange();
+                }
+            } else {
+                selectType('PRELIMINARY', true);
+            }
+        });
+
+        function selectType(type, silent) {
+            const isPrelim = type === 'PRELIMINARY';
+            window._currentProposalType = type;
+
+            document.getElementById('cardPrelim').className = 'type-card' + (isPrelim ? ' selected-prelim' : '');
+            document.getElementById('cardFinal').className = 'type-card' + (!isPrelim ? ' selected-final' : '');
+
+            const banner = document.getElementById('stageBanner');
+            const formCard = document.getElementById('formCard');
+            banner.className = 'stage-banner ' + (isPrelim ? 'prelim' : 'final');
+            formCard.className = 'form-card ' + (isPrelim ? 'prelim-theme' : 'final-theme');
+
+            if (isPrelim) {
+                banner.innerHTML = `<span class="icon">🔵</span><div><strong>Preliminary Proposal — Stage 1</strong>Describe the basic idea, objectives, and set a deadline for the final proposal. Once approved, you can proceed with sponsor collection and budget preparation.</div>`;
+                document.getElementById('formTitle').innerText = '📝 Submit Preliminary Proposal';
+                document.getElementById('submitBtn').innerText = 'Submit Preliminary Proposal for Approval';
+                document.getElementById('submitBtn').className = 'btn-submit';
+                document.getElementById('prelimFields').classList.remove('hidden');
+                document.getElementById('finalFields').classList.add('hidden');
+                document.getElementById('linkedPrelimSection').classList.add('hidden');
+            } else {
+                banner.innerHTML = `<span class="icon">🟢</span><div><strong>Final Proposal — Stage 2</strong>Submit the complete event package: full budget (sponsors + institute funds), detailed schedule, and execution plan. Requires an approved Preliminary Proposal.</div>`;
+                document.getElementById('formTitle').innerText = '🟢 Submit Final Proposal';
+                document.getElementById('submitBtn').innerText = 'Submit Final Proposal for Approval';
+                document.getElementById('submitBtn').className = 'btn-submit final-btn';
+                document.getElementById('prelimFields').classList.add('hidden');
+                document.getElementById('finalFields').classList.remove('hidden');
+                document.getElementById('linkedPrelimSection').classList.remove('hidden');
+                if (!silent) loadApprovedPreliminaries();
+            }
+        }
+
+        async function loadApprovedPreliminaries() {
+            const userId = sessionStorage.getItem('userId') || '1';
+            try {
+                let res = await fetch('http://127.0.0.1:8080/api/events', { headers: { 'Authorization': userId } });
+                let events = await res.json();
+                let approved = events.filter(e => e.status === 'PRELIM_APPROVED' && e.proposalType === 'PRELIMINARY');
+                let sel = document.getElementById('linkedPrelimId');
+                sel.innerHTML = '<option value="">-- Select Approved Preliminary Proposal --</option>';
+                approved.forEach(e => {
+                    let opt = document.createElement('option');
+                    opt.value = e.id;
+                    opt.text = `${e.title} (Deadline: ${e.finalProposalDeadline || 'N/A'})`;
+                    sel.appendChild(opt);
+                });
+                sel.onchange = onLinkedPrelimChange;
+            } catch (e) {
+                console.error('Error loading preliminaries:', e);
+            }
+        }
+
+        async function onLinkedPrelimChange() {
+            const id = document.getElementById('linkedPrelimId').value;
+            const info = document.getElementById('deadlineInfo');
+            if (!id) { info.classList.add('hidden'); return; }
+            try {
+                let res = await fetch(`http://127.0.0.1:8080/api/events/${id}/final-proposal-eligible`);
+                let data = await res.json();
+                info.classList.remove('hidden');
+                if (data.eligible) {
+                    info.style.background = '#F0FDF4'; info.style.borderColor = '#86EFAC'; info.style.color = '#166534';
+                    info.innerHTML = `✅ <strong>${data.title}</strong> is approved. Final Proposal Deadline: <strong>${data.deadline || 'Not set'}</strong>`;
+                } else {
+                    info.style.background = '#FEF2F2'; info.style.borderColor = '#FCA5A5'; info.style.color = '#991B1B';
+                    info.innerHTML = data.withinDeadline === false
+                        ? `❌ The deadline for this Preliminary Proposal has passed (${data.deadline}).`
+                        : `❌ This Preliminary Proposal is not yet approved (status: not approved).`;
+                }
+            } catch (e) {
+                console.error('Error checking eligibility:', e);
+            }
+        }
+
+        function prefillForm(p) {
+            document.getElementById('title').value = p.title || '';
+            document.getElementById('description').value = p.description || '';
+            let pType = (p.proposalType || 'PRELIMINARY').toUpperCase();
+            if (pType === 'FINAL') {
+                if (document.getElementById('finalEventDate')) document.getElementById('finalEventDate').value = p.eventDate || '';
+                if (document.getElementById('finalVenue')) document.getElementById('finalVenue').value = p.venue || '';
+                if (document.getElementById('finalObjectives')) document.getElementById('finalObjectives').value = p.objectives || '';
+                if (document.getElementById('sponsorInfo')) document.getElementById('sponsorInfo').value = p.sponsorInfo || '';
+                if (document.getElementById('instituteFunds')) document.getElementById('instituteFunds').value = p.instituteFunds || '';
+                if (document.getElementById('sponsorFunds')) document.getElementById('sponsorFunds').value = p.sponsorAmount || '';
+                if (document.getElementById('otherFunds')) document.getElementById('otherFunds').value = p.otherFunds || '';
+                if (document.getElementById('advanceRequested')) document.getElementById('advanceRequested').value = p.advanceRequested || '';
+                if (document.getElementById('finalParticipants')) document.getElementById('finalParticipants').value = p.expectedParticipants || '';
+                if (document.getElementById('finalDocumentLink')) document.getElementById('finalDocumentLink').value = p.documentPath || '';
+                if (document.getElementById('finalFundingRequirements')) document.getElementById('finalFundingRequirements').value = p.fundingRequirements || '';
+
+                let bContainer = document.getElementById('budgetContainer');
+                if (p.budgetItems && p.budgetItems.length > 0 && bContainer) {
+                    bContainer.innerHTML = '';
+                    p.budgetItems.forEach(b => {
+                        bContainer.innerHTML += `<div class="budget-row"><input type="text" class="form-control item-name" value="${b.itemName || ''}" required><input type="text" class="form-control item-desc" value="${b.description || ''}"><input type="number" class="form-control item-amount" value="${b.amount || 0}" required><button type="button" onclick="this.parentElement.remove()" style="padding:8px 12px;border:none;border-radius:4px;background:#dc3545;color:white;cursor:pointer;">X</button></div>`;
+                    });
+                }
+                let sContainer = document.getElementById('scheduleContainer');
+                if (p.scheduleItems && p.scheduleItems.length > 0 && sContainer) {
+                    sContainer.innerHTML = '';
+                    p.scheduleItems.forEach(s => {
+                        sContainer.innerHTML += `<div class="schedule-row" style="display:flex;gap:10px;margin-bottom:10px;align-items:center;"><input type="text" class="form-control schedule-name" value="${s.subEventName || ''}" required><input type="text" class="form-control schedule-timing" value="${s.timing || ''}" required><input type="text" class="form-control schedule-venue" value="${s.venue || ''}" required><button type="button" onclick="this.parentElement.remove()" style="padding:8px 12px;border:none;border-radius:4px;background:#dc3545;color:white;cursor:pointer;">X</button></div>`;
+                    });
+                }
+            } else {
+                if (document.getElementById('eventDate')) document.getElementById('eventDate').value = p.eventDate || '';
+                if (document.getElementById('venue')) document.getElementById('venue').value = p.venue || '';
+                if (document.getElementById('objectives')) document.getElementById('objectives').value = p.objectives || '';
+                if (document.getElementById('finalProposalDeadline')) document.getElementById('finalProposalDeadline').value = p.finalProposalDeadline || '';
+                if (document.getElementById('fundingRequirements')) document.getElementById('fundingRequirements').value = p.fundingRequirements || '';
+                if (document.getElementById('participants')) document.getElementById('participants').value = p.expectedParticipants || '';
+            }
+        }
+
+        function updateBudgetTotal() {
+            const inst = parseFloat(document.getElementById('instituteFunds')?.value) || 0;
+            const spon = parseFloat(document.getElementById('sponsorFunds')?.value) || 0;
+            const othr = parseFloat(document.getElementById('otherFunds')?.value) || 0;
+            const total = inst + spon + othr;
+            const el = document.getElementById('budgetTotalAmount');
+            if (el) el.textContent = '₹' + total.toLocaleString('en-IN');
+        }
+
+        function submitProposal() {
+            const type = window._currentProposalType || 'PRELIMINARY';
+            if (type === 'PRELIMINARY') {
+                createPreliminaryProposal();
+            } else {
+                createFinalProposal();
+            }
+        }
+    </script>
+</body>
+
+</html>

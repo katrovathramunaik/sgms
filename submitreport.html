@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Submit Event Report | SGMS</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #4f46e5;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --bg: #f8fafc;
+            --card: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: var(--bg);
+            color: var(--text-main);
+        }
+
+        .header {
+            background: #fff;
+            padding: 20px 48px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header h1 {
+            font-size: 22px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .header h1 i {
+            color: var(--success);
+        }
+
+        .btn-back {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-weight: 600;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 16px;
+            border-radius: 12px;
+            transition: 0.3s;
+        }
+
+        .btn-back:hover {
+            background: #f1f5f9;
+            color: var(--primary);
+        }
+
+        .container {
+            max-width: 700px;
+            margin: 40px auto;
+            padding: 0 40px;
+        }
+
+        .card {
+            background: var(--card);
+            border-radius: 20px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            padding: 40px;
+            border-top: 6px solid var(--success);
+        }
+
+        .card-header {
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .card-header h2 {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--text-main);
+            margin-bottom: 8px;
+        }
+
+        .card-header p {
+            color: var(--text-muted);
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 14px 16px;
+            background: #f8fafc;
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            font-size: 15px;
+            font-family: inherit;
+            color: var(--text-main);
+            transition: all 0.3s;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--success);
+            background: #fff;
+            box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.1);
+        }
+
+        textarea.form-control {
+            min-height: 140px;
+            resize: vertical;
+        }
+
+        .input-icon-wrapper {
+            position: relative;
+        }
+
+        .input-icon-wrapper i {
+            position: absolute;
+            left: 16px;
+            top: 16px;
+            color: #94a3b8;
+            font-size: 16px;
+        }
+
+        .input-icon-wrapper input {
+            padding-left: 44px;
+        }
+
+        .btn-submit {
+            width: 100%;
+            background: var(--success);
+            color: white;
+            border: none;
+            padding: 16px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: 0.3s;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            margin-top: 10px;
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25);
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(16, 185, 129, 0.35);
+        }
+
+        .btn-submit:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="header">
+        <h1><i class="fas fa-file-alt"></i> Submit Post-Event Report</h1>
+        <a href="pastevents.html" class="btn-back"><i class="fas fa-arrow-left"></i> Cancel</a>
+    </div>
+
+    <div class="container">
+        <div class="card">
+            <div class="card-header">
+                <h2 id="eventTitle">Loading Event...</h2>
+                <p>Complete the post-event reporting process for SA Office verification</p>
+            </div>
+
+            <form id="reportForm">
+                <input type="hidden" id="eventId">
+
+                <div style="display:flex; gap:20px;">
+                    <div class="form-group" style="flex:1;">
+                        <label>Total Attendees</label>
+                        <div class="input-icon-wrapper">
+                            <i class="fas fa-users"></i>
+                            <input type="number" id="attendees" class="form-control" required placeholder="e.g. 150">
+                        </div>
+                    </div>
+
+                    <div class="form-group" style="flex:1;">
+                        <label>Actual Expenditure (₹)</label>
+                        <div class="input-icon-wrapper">
+                            <i class="fas fa-rupee-sign"></i>
+                            <input type="number" id="expenditure" class="form-control" required
+                                placeholder="Total spent">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Event Highlights & Outcomes</label>
+                    <textarea id="highlights" class="form-control" required
+                        placeholder="Briefly describe what was achieved, the impact of the event, and any notable highlights..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Drive Link (Photos, Invoices, Docs)</label>
+                    <div class="input-icon-wrapper">
+                        <i class="fas fa-link"></i>
+                        <input type="url" id="driveLink" class="form-control" required
+                            placeholder="https://drive.google.com/...">
+                    </div>
+                </div>
+
+                <button type="button" class="btn-submit" id="submitBtn" onclick="submitReportForm()">
+                    <span>Submit Report to SA Office</span>
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", async function () {
+            const urlParams = new URLSearchParams(window.location.search);
+            const idParam = urlParams.get('id');
+            const eventId = parseInt(idParam);
+            const userId = sessionStorage.getItem("userId") || "1";
+
+            if (!idParam || !eventId || eventId <= 0) {
+                alert("Invalid Event ID. Please navigate from My Proposals or Past Events page.");
+                window.location.href = "pastevents.html";
+                return;
+            }
+
+            try {
+                let res = await fetch(`http://127.0.0.1:8080/api/events/${eventId}`, {
+                    headers: { "Authorization": userId }
+                });
+                if (!res.ok) throw new Error("Event not found");
+                let p = await res.json();
+
+                if (p.status && (p.status.includes('REPORT') || p.status === 'COMPLETED' || p.status.includes('SETTLEMENT'))) {
+                    alert("Report already submitted for this event.");
+                    window.location.href = "pastevents.html";
+                    return;
+                }
+
+                document.getElementById("eventId").value = eventId;
+                document.getElementById("eventTitle").innerText = p.title;
+
+                if (p.budgetRequired) {
+                    document.getElementById("expenditure").value = p.budgetRequired;
+                }
+            } catch (e) {
+                alert("Error loading event: " + e.message);
+                window.location.href = "pastevents.html";
+            }
+        });
+
+        async function submitReportForm() {
+            let id = document.getElementById("eventId").value;
+            let attendees = document.getElementById("attendees").value;
+            let expenditure = document.getElementById("expenditure").value;
+            let highlights = document.getElementById("highlights").value;
+            let driveLink = document.getElementById("driveLink").value;
+            const userId = sessionStorage.getItem("userId") || "1";
+
+            if (!id) return;
+            if (!attendees || !expenditure || !highlights || !driveLink) {
+                alert("Please fill all fields");
+                return;
+            }
+
+            const submitBtn = document.getElementById("submitBtn");
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = `<span>Submitting...</span><i class="fas fa-spinner fa-spin"></i>`;
+
+            let payload = {
+                summary: highlights,
+                photosLink: driveLink,
+                actualParticipants: parseInt(attendees) || 0,
+                actualExpenditure: parseFloat(expenditure) || 0
+            };
+
+            try {
+                let res = await fetch(`http://127.0.0.1:8080/api/events/${id}/report`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json", "Authorization": userId },
+                    body: JSON.stringify(payload)
+                });
+
+                if (!res.ok) throw new Error(await res.text());
+
+                alert("Report Submitted Successfully to SA Office!");
+                window.location.href = "pastevents.html";
+            } catch (e) {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = `<span>Submit Report to SA Office</span><i class="fas fa-paper-plane"></i>`;
+                alert("Error submitting report: " + e.message);
+            }
+        }
+    </script>
+</body>
+
+</html>

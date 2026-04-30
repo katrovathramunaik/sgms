@@ -1,0 +1,2 @@
+// Browser role-matrix tester
+// To be executed cell-by-cell via run_playwright_code

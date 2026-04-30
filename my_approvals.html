@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Approval History | SGMS</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #4f46e5;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --bg: #f8fafc;
+            --card: #fff;
+            --text-main: #1e293b;
+            --text-sub: #64748b;
+            --border: #e2e8f0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: var(--bg);
+            color: var(--text-main);
+        }
+
+        .header {
+            background: #fff;
+            padding: 20px 48px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header h1 {
+            font-size: 22px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .header h1 i {
+            color: var(--primary);
+        }
+
+        .btn-back {
+            text-decoration: none;
+            color: var(--text-sub);
+            font-weight: 600;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 16px;
+            border-radius: 12px;
+            transition: 0.2s;
+        }
+
+        .btn-back:hover {
+            background: #f1f5f9;
+            color: var(--primary);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 40px;
+        }
+
+        .card {
+            background: var(--card);
+            border-radius: 20px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+        }
+
+        .card-header {
+            padding: 20px 28px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .card-header h2 {
+            font-size: 17px;
+            font-weight: 700;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            padding: 14px 24px;
+            text-align: left;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: var(--text-sub);
+            font-weight: 700;
+            background: #fafbfc;
+            border-bottom: 1px solid var(--border);
+        }
+
+        td {
+            padding: 20px 24px;
+            border-bottom: 1px solid #f1f5f9;
+            vertical-align: middle;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:hover td {
+            background: #fafbff;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 8px;
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .badge-green {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .badge-amber {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .badge-red {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .badge-blue {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        .badge-purple {
+            background: #ede9fe;
+            color: #6d28d9;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 64px 40px;
+            color: var(--text-sub);
+        }
+
+        .empty-state i {
+            font-size: 44px;
+            display: block;
+            margin-bottom: 12px;
+            opacity: 0.3;
+        }
+
+        .view-link {
+            color: var(--primary);
+            font-weight: 700;
+            text-decoration: none;
+            font-size: 12px;
+        }
+
+        .view-link:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="header">
+        <h1><i class="fas fa-history"></i> My Approval History</h1>
+        <a href="dashboard.html" class="btn-back"><i class="fas fa-arrow-left"></i> Dashboard</a>
+    </div>
+    <div class="container">
+        <div class="card">
+            <div class="card-header">
+                <h2>All Events You've Interacted With</h2>
+                <span style="font-size:12px; color:var(--text-sub); font-weight:700;">LIVE HISTORY</span>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Event Title</th>
+                        <th>Club / Board</th>
+                        <th>Status</th>
+                        <th>Event Date</th>
+                        <th>Details</th>
+                    </tr>
+                </thead>
+                <tbody id="approvalsTableBody">
+                    <tr>
+                        <td colspan="5" style="text-align:center; padding:40px; color:#9ca3af;"><i
+                                class="fas fa-circle-notch fa-spin"></i> Loading…</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", async function () {
+            const userId = sessionStorage.getItem("userId") || "1";
+            const tbody = document.getElementById("approvalsTableBody");
+            try {
+                let res = await fetch("http://127.0.0.1:8080/api/events/my-approvals", {
+                    headers: { "Authorization": userId }
+                });
+                if (!res.ok) throw new Error(await res.text());
+                let events = await res.json();
+
+                if (!events.length) {
+                    tbody.innerHTML = `<tr><td colspan="5"><div class="empty-state"><i class="fas fa-check-double"></i><p>You haven't taken any action on events yet.</p></div></td></tr>`;
+                    return;
+                }
+
+                tbody.innerHTML = events.map(e => {
+                    const clubDisplay = (e.createdBy && (e.createdBy.role === 'GS' || e.createdBy.role === 'GS_BOARD'))
+                        ? (e.board ? e.board.name : 'Board') : (e.club ? e.club.name : 'General');
+                    const dateDisplay = e.eventDate ? new Date(e.eventDate).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }) : 'TBD';
+
+                    let badgeClass = 'badge-blue';
+                    if (e.status === 'APPROVED' || e.status === 'PRELIM_APPROVED' || e.status === 'COMPLETED') badgeClass = 'badge-green';
+                    else if (e.status === 'REJECTED') badgeClass = 'badge-red';
+                    else if (e.status.includes('PENDING')) badgeClass = 'badge-amber';
+                    else if (e.status.includes('SETTLEMENT')) badgeClass = 'badge-purple';
+
+                    const statusTxt = e.status.replace(/_/g, ' ');
+                    return `<tr>
+                        <td><strong style="color:var(--primary);">${e.title}</strong></td>
+                        <td style="color:var(--text-sub); font-size:13px;">${clubDisplay}</td>
+                        <td><span class="badge ${badgeClass}">${statusTxt}</span></td>
+                        <td style="color:var(--text-sub); font-size:13px;">${dateDisplay}</td>
+                        <td><a class="view-link" href="proposal_details.html?id=${e.id}"><i class="fas fa-eye"></i> View</a></td>
+                    </tr>`;
+                }).join('');
+            } catch (e) {
+                tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:var(--danger); padding:30px;"><i class="fas fa-exclamation-triangle"></i> Error: ${e.message}</td></tr>`;
+            }
+        });
+    </script>
+</body>
+
+</html>

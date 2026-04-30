@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Approval Panel - SGMS</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #4f46e5;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --bg: #f8fafc;
+            --card: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: var(--bg);
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+        }
+
+        .header {
+            background: #fff;
+            padding: 20px 48px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header h1 {
+            font-size: 24px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .header h1 i {
+            color: var(--primary);
+        }
+
+        .btn-back {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-weight: 600;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 16px;
+            border-radius: 12px;
+            transition: 0.3s;
+        }
+
+        .btn-back:hover {
+            background: #f1f5f9;
+            color: var(--primary);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 40px auto;
+            padding: 0 40px;
+        }
+
+        /* Workflow Overview Banner */
+        .workflow-info {
+            background: linear-gradient(135deg, #1e293b, #334155);
+            color: #fff;
+            padding: 24px 32px;
+            border-radius: 24px;
+            margin-bottom: 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .workflow-steps {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #94a3b8;
+        }
+
+        .workflow-steps span {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 4px 12px;
+            border-radius: 20px;
+        }
+
+        .workflow-steps i {
+            font-size: 10px;
+        }
+
+        .workflow-steps .active {
+            color: #fff;
+            background: var(--primary);
+            box-shadow: 0 0 15px rgba(99, 102, 241, 0.4);
+        }
+
+        /* Table Card */
+        .card {
+            background: var(--card);
+            border-radius: 24px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .table-header {
+            padding: 24px 32px;
+            border-bottom: 1px solid #f1f5f9;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .table-header h2 {
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            padding: 16px 32px;
+            text-align: left;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+            font-weight: 700;
+            background: #fafafa;
+        }
+
+        td {
+            padding: 24px 32px;
+            border-bottom: 1px solid #f1f5f9;
+            vertical-align: top;
+        }
+
+        /* Proposal Section Styling */
+        .proposal-main h3 {
+            font-size: 17px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .proposal-meta {
+            display: flex;
+            gap: 12px;
+            font-size: 12px;
+            color: var(--text-muted);
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+
+        .proposal-meta i {
+            color: var(--primary);
+        }
+
+        /* Stage Badges */
+        .stage-badge {
+            padding: 4px 10px;
+            border-radius: 8px;
+            font-size: 10px;
+            font-weight: 800;
+            text-transform: uppercase;
+        }
+
+        .badge-prelim {
+            background: #e0e7ff;
+            color: #4338ca;
+            border: 1px solid #c7d2fe;
+        }
+
+        .badge-final {
+            background: #dcfce7;
+            color: #166534;
+            border: 1px solid #bbf7d0;
+        }
+
+        /* Stepper Logic */
+        .stepper {
+            display: flex;
+            align-items: center;
+            gap: 0;
+            margin-top: 20px;
+            margin-bottom: 20px;
+        }
+
+        .step {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            flex: 1;
+        }
+
+        .step-circle {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #e2e8f0;
+            z-index: 2;
+            transition: 0.3s;
+        }
+
+        .step-line {
+            position: absolute;
+            top: 5px;
+            left: 50%;
+            width: 100%;
+            height: 2px;
+            background: #e2e8f0;
+            z-index: 1;
+        }
+
+        .step:last-child .step-line {
+            display: none;
+        }
+
+        .step.done .step-circle {
+            background: var(--success);
+            box-shadow: 0 0 8px rgba(16, 185, 129, 0.4);
+        }
+
+        .step.done .step-line {
+            background: var(--success);
+        }
+
+        .step.active .step-circle {
+            background: var(--primary);
+            transform: scale(1.3);
+            box-shadow: 0 0 10px rgba(79, 70, 229, 0.4);
+        }
+
+        .step-label {
+            font-size: 10px;
+            font-weight: 700;
+            color: var(--text-muted);
+            margin-top: 8px;
+            white-space: nowrap;
+        }
+
+        .active .step-label {
+            color: var(--primary);
+        }
+
+        /* Waiting For Indicator */
+        .waiting-box {
+            padding: 8px 16px;
+            border-radius: 12px;
+            background: #fffbeb;
+            border: 1px solid #fef3c7;
+            color: #92400e;
+            font-size: 12px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        /* Timeline History */
+        .timeline {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-left: 24px;
+            border-left: 2px solid #f1f5f9;
+            padding-bottom: 4px;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -6px;
+            top: 0;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #cbd5e1;
+            border: 2px solid #fff;
+        }
+
+        .timeline-item.latest::before {
+            background: var(--primary);
+        }
+
+        .timeline-role {
+            font-size: 11px;
+            font-weight: 800;
+            color: var(--text-main);
+            text-transform: uppercase;
+            display: block;
+        }
+
+        .timeline-action {
+            font-size: 12px;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .timeline-comment {
+            display: block;
+            margin-top: 4px;
+            padding: 8px 12px;
+            background: #f8fafc;
+            border-radius: 8px;
+            font-size: 13px;
+            color: #475569;
+            border: 1px solid #f1f5f9;
+        }
+
+        /* Action Buttons */
+        .action-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .btn-act {
+            border: none;
+            padding: 12px 20px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 13px;
+            cursor: pointer;
+            transition: 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-approve {
+            background: var(--success);
+            color: #fff;
+        }
+
+        .btn-approve:hover {
+            background: #059669;
+            transform: translateY(-2px);
+        }
+
+        .btn-mod {
+            background: var(--warning);
+            color: #fff;
+        }
+
+        .btn-mod:hover {
+            background: #d97706;
+            transform: translateY(-2px);
+        }
+
+        .btn-reject {
+            background: #fee2e2;
+            color: var(--danger);
+        }
+
+        .btn-reject:hover {
+            background: #fecaca;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 80px 40px;
+        }
+
+        .empty-state i {
+            font-size: 48px;
+            color: #e2e8f0;
+            margin-bottom: 16px;
+        }
+
+        .empty-state p {
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        /* Deadline Display */
+        .deadline-tag {
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 8px;
+            border-radius: 4px;
+            background: #fff1f2;
+            color: #e11d48;
+            margin-top: 8px;
+            display: inline-block;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="header">
+        <h1><i class="fas fa-check-circle"></i> Approval Panel</h1>
+        <div style="display: flex; gap: 16px; align-items: center;">
+            <div id="roleBadge"
+                style="background:#f1f5f9; padding:8px 16px; border-radius:12px; font-size:12px; font-weight:800; color:var(--primary);">
+                ...</div>
+            <a href="dashboard.html" class="btn-back"><i class="fas fa-arrow-left"></i> Exit Panel</a>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- Overview of Workflow -->
+        <div class="workflow-info">
+            <div>
+                <div style="font-size: 14px; color: #94a3b8; font-weight: 700; margin-bottom: 4px;">SYSTEM WORKFLOW
+                </div>
+                <div style="font-size: 22px; font-weight: 800; letter-spacing: -0.5px;">Standard Approval Chain</div>
+            </div>
+            <div class="workflow-steps">
+                <span>GS</span> <i class="fas fa-chevron-right"></i>
+                <span>VP</span> <i class="fas fa-chevron-right"></i>
+                <span>President</span> <i class="fas fa-chevron-right"></i>
+                <span>Faculty</span> <i class="fas fa-chevron-right"></i>
+                <span>SA Office</span> <i class="fas fa-chevron-right"></i>
+                <span>ADSA</span>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="table-header">
+                <h2>Pending Review Requests</h2>
+                <div id="itemCount" style="font-size: 13px; font-weight: 700; color: var(--text-muted);">0 Requests
+                </div>
+            </div>
+            <table id="approvalTable">
+                <thead>
+                    <tr>
+                        <th width="45%">Proposal Information & Journey</th>
+                        <th width="30%">Feedback & History</th>
+                        <th width="25%">Review Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="approvalTableBody">
+                    <!-- Populated by JS -->
+                </tbody>
+            </table>
+            <div id="noData" style="display:none;" class="empty-state">
+                <i class="fas fa-inbox"></i>
+                <p>All clear! No proposals are waiting for your review.</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/proposal.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const role = sessionStorage.getItem("role") || "...";
+            document.getElementById("roleBadge").innerText = role.replace(/_/g, ' ');
+            loadPendingApprovals();
+        });
+    </script>
+
+</body>
+
+</html>

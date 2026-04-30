@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SGMS - Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .page-content {
+            display: none;
+        }
+
+        .page-content.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div id="alert-container"></div>
+
+    <div class="dashboard-layout">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h3 style="margin-bottom: 5px;">SGMS</h3>
+                <div id="user-info" style="font-size: 13px; color: #bdc3c7;"></div>
+            </div>
+            <ul class="sidebar-menu" id="sidebar-menu">
+                <!-- Navigation links will be injected here by JS based on role -->
+            </ul>
+            <div class="sidebar-footer">
+                <button onclick="logout()" class="btn btn-danger" style="width: 100%; padding: 8px;">Logout</button>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <div class="header">
+                <h2 id="page-title">Dashboard</h2>
+            </div>
+
+            <div id="content-area">
+                <!-- Dashboard Home / Stats Page -->
+                <div id="page-dashboard" class="page-content active">
+                    <div class="dashboard-cards" id="stats-container">
+                        <!-- Stats injected via JS -->
+                        <div class="card">
+                            <h3>Loading stats...</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Create Event Page -->
+                <div id="page-create-event" class="page-content">
+                    <div class="card" style="max-width: 600px; margin: 0 auto;">
+                        <h3 style="margin-bottom: 20px; font-size: 20px; color: var(--primary-color);">Setup New Event
+                            Proposal</h3>
+                        <form id="create-event-form">
+                            <div class="form-group">
+                                <label for="title">Event Title</label>
+                                <input type="text" id="title" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="description">Description</label>
+                                <textarea id="description" rows="4" required></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="eventDate">Event Date</label>
+                                <input type="date" id="eventDate" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="venue">Venue</label>
+                                <input type="text" id="venue" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="budgetRequired">Budget Required (₹)</label>
+                                <input type="number" id="budgetRequired" step="0.01" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="expectedParticipants">Expected Participants</label>
+                                <input type="number" id="expectedParticipants" required>
+                            </div>
+                            <button type="submit" class="btn">Submit Proposal</button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- My Proposals Page / List Events -->
+                <div id="page-events-list" class="page-content">
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Title</th>
+                                    <th>Date</th>
+                                    <th>Budget</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="events-table-body">
+                                <!-- Injected via JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Proposal Details & Approval Panel -->
+                <div id="page-proposal-details" class="page-content">
+                    <button class="btn" style="margin-bottom: 20px; background-color: #95a5a6;"
+                        onclick="showPage('page-events-list', 'Events List')">🔙 Back to List</button>
+
+                    <div class="dashboard-cards" style="grid-template-columns: 2fr 1fr;">
+                        <div class="card" id="proposal-info">
+                            <!-- Injected info -->
+                        </div>
+                        <div class="card">
+                            <h3 style="margin-bottom: 15px;">Workflow Action</h3>
+                            <div id="workflow-action-panel">
+                                <!-- Visible if user can act on this proposal -->
+                            </div>
+
+                            <h3 style="margin-top: 30px; margin-bottom: 15px;">History</h3>
+                            <div id="workflow-history">
+                                <!-- Injected history -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/auth.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+
+</html>

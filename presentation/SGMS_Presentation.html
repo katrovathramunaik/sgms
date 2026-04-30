@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>SGMS - Student Governance Management System | Project Presentation</title>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'default', flowchart: { curve: 'basis' } });</script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', Tahoma, sans-serif; background: #0f172a; color: #1e293b; line-height: 1.55; }
+  .slide {
+    width: 100%; min-height: 100vh; padding: 60px 80px;
+    background: white; page-break-after: always; border-bottom: 4px solid #4F46E5;
+    display: flex; flex-direction: column;
+  }
+  .slide:nth-child(odd) { background: linear-gradient(135deg, #f8fafc 0%, #eef2ff 100%); }
+  .slide h1 { color: #1e3c72; font-size: 42px; margin-bottom: 30px; border-bottom: 4px solid #4F46E5; padding-bottom: 12px; }
+  .slide h2 { color: #4F46E5; font-size: 28px; margin: 20px 0 14px; }
+  .slide h3 { color: #1e3c72; font-size: 20px; margin: 14px 0 8px; }
+  .slide p, .slide li { font-size: 17px; color: #334155; }
+  .slide ul { margin: 10px 0 14px 30px; }
+  .slide ul li { margin-bottom: 6px; }
+  .cover {
+    background: linear-gradient(135deg, #1e3c72 0%, #4F46E5 50%, #7c3aed 100%);
+    color: white; justify-content: center; align-items: center; text-align: center;
+  }
+  .cover h1 { color: white; border: none; font-size: 64px; margin-bottom: 20px; text-shadow: 2px 2px 8px rgba(0,0,0,0.3); }
+  .cover h2 { color: #e0e7ff; font-size: 28px; font-weight: 400; margin-bottom: 40px; }
+  .cover .meta { font-size: 18px; color: #c7d2fe; margin-top: 50px; }
+  .cover .badge {
+    display: inline-block; background: rgba(255,255,255,0.18); padding: 8px 22px; border-radius: 24px;
+    margin: 6px; font-size: 15px; backdrop-filter: blur(8px);
+  }
+  img.screenshot {
+    max-width: 100%; width: auto; max-height: 620px; object-fit: contain; object-position: top;
+    border: 2px solid #cbd5e1; border-radius: 10px; box-shadow: 0 8px 28px rgba(0,0,0,0.12);
+    margin: 20px auto; display: block; background: white;
+  }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; align-items: start; }
+  .two-col img.screenshot { max-height: 500px; margin: 0; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .grid-3 img { max-height: 280px; }
+  .stat-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin: 20px 0; }
+  .stat {
+    background: linear-gradient(135deg, #4F46E5 0%, #7c3aed 100%); color: white;
+    padding: 22px; border-radius: 12px; text-align: center;
+    box-shadow: 0 6px 18px rgba(79,70,229,0.3);
+  }
+  .stat .num { font-size: 36px; font-weight: 700; }
+  .stat .lbl { font-size: 14px; opacity: 0.9; margin-top: 6px; }
+  table { width: 100%; border-collapse: collapse; margin: 16px 0; background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,0.06); }
+  th { background: #1e3c72; color: white; padding: 12px 14px; text-align: left; font-size: 15px; }
+  td { padding: 10px 14px; border-bottom: 1px solid #e2e8f0; font-size: 15px; }
+  tr:hover td { background: #f1f5f9; }
+  .badge-ok { background: #10b981; color: white; padding: 3px 10px; border-radius: 12px; font-size: 12px; font-weight: 600; }
+  .badge-role { background: #4F46E5; color: white; padding: 3px 10px; border-radius: 12px; font-size: 12px; }
+  .mermaid { background: white; padding: 24px; border-radius: 10px; box-shadow: 0 4px 16px rgba(0,0,0,0.08); margin: 18px 0; text-align: center; }
+  .tech-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 18px 0; }
+  .tech-card {
+    background: white; border-left: 5px solid #4F46E5; padding: 16px 20px; border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+  .tech-card h4 { color: #4F46E5; font-size: 16px; margin-bottom: 6px; }
+  .tech-card p { font-size: 14px; color: #475569; }
+  .caption { font-style: italic; text-align: center; color: #64748b; margin-top: 8px; font-size: 14px; }
+  .kbd { background: #1e293b; color: #a7f3d0; padding: 2px 8px; border-radius: 4px; font-family: 'Consolas', monospace; font-size: 14px; }
+  .note { background: #fef3c7; border-left: 4px solid #f59e0b; padding: 12px 18px; margin: 14px 0; border-radius: 4px; }
+  .slide-no { position: absolute; bottom: 20px; right: 30px; color: #94a3b8; font-size: 13px; }
+  @media print {
+    body { background: white; }
+    .slide { page-break-after: always; min-height: 95vh; border: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===================== 1. COVER ===================== -->
+<section class="slide cover">
+  <h1>SGMS</h1>
+  <h2>Student Governance Management System</h2>
+  <p style="font-size:20px; max-width:800px; color:#e0e7ff;">
+    A full-stack web platform for managing student club &amp; board event proposals,
+    multi-level approvals, post-event reporting, and financial settlements at IIITG.
+  </p>
+  <div class="meta">
+    <span class="badge">Spring Boot 4.0.3</span>
+    <span class="badge">Java 21</span>
+    <span class="badge">MySQL 8</span>
+    <span class="badge">HTML5 + CSS3 + Vanilla JS</span>
+    <span class="badge">REST API</span>
+  </div>
+  <p class="meta" style="margin-top:30px;">Project Presentation &middot; April 2026</p>
+</section>
+
+<!-- ===================== 2. AGENDA ===================== -->
+<section class="slide">
+  <h1>Agenda</h1>
+  <ol style="font-size:20px; line-height:2.2; margin-left:30px;">
+    <li>Problem Statement &amp; Objectives</li>
+    <li>System Architecture</li>
+    <li>User Roles &amp; Responsibilities</li>
+    <li>Approval Workflow (Preliminary &rarr; Final &rarr; Post-Event)</li>
+    <li>Database Schema (ER Diagram)</li>
+    <li>Module Walkthrough (with Screenshots)</li>
+    <li>Financial Settlement &amp; Budget Tracking</li>
+    <li>Technology Stack</li>
+    <li>Testing &amp; Verification</li>
+    <li>Key Features Summary</li>
+  </ol>
+</section>
+
+<!-- ===================== 3. PROBLEM ===================== -->
+<section class="slide">
+  <h1>1. Problem Statement &amp; Objectives</h1>
+  <h2>The Problem</h2>
+  <ul>
+    <li>Student club events at an institute involve <b>multiple approval layers</b> — GS, VP, President, SA Office, Faculty Coordinator, ADSA, Finance Office.</li>
+    <li>Manual paper / email flows are <b>slow</b>, <b>untraceable</b>, and <b>error-prone</b>.</li>
+    <li>Post-event reports, bills, and reimbursement records are <b>scattered</b> across offices.</li>
+    <li>Board budgets are <b>not tracked in real-time</b>, causing over-allocation risk.</li>
+  </ul>
+  <h2>Our Objectives</h2>
+  <ul>
+    <li>Digitize the end-to-end <b>proposal &rarr; approval &rarr; event &rarr; settlement</b> pipeline.</li>
+    <li>Provide role-specific dashboards with <b>only the actions a user is authorized for</b>.</li>
+    <li>Compute <b>live board budgets</b> from actual settled events.</li>
+    <li>Keep a complete <b>audit trail</b> (workflow history) for every proposal.</li>
+  </ul>
+</section>
+
+<!-- ===================== 4. ARCHITECTURE ===================== -->
+<section class="slide">
+  <h1>2. System Architecture</h1>
+  <div class="mermaid">
+graph LR
+  subgraph Client[Browser &#47; Client]
+    A1[HTML Pages<br/>dashboard, createproposal,<br/>myproposal, faculty_finance]
+    A2[JS Modules<br/>proposal.js, sa.js,<br/>settlement.js, finance.js]
+  end
+  subgraph Backend[Spring Boot 4.0.3 &#47; Java 21]
+    B1[Controllers<br/>Event, Finance,<br/>Settlement, Auth]
+    B2[Services<br/>Workflow, Approval]
+    B3[JPA Repositories]
+  end
+  subgraph DB[MySQL 8]
+    D1[(users, events,<br/>bill_settlement, funds,<br/>expenses, board_budget,<br/>approval_history)]
+  end
+  A1 --&gt; A2
+  A2 -- REST&#47;JSON<br/>Authorization header --&gt; B1
+  B1 --&gt; B2
+  B2 --&gt; B3
+  B3 --&gt; D1
+  </div>
+  <p class="caption">3-tier architecture: stateless REST API + role-gated static SPA + relational store.</p>
+</section>
+
+<!-- ===================== 5. ROLES ===================== -->
+<section class="slide">
+  <h1>3. User Roles &amp; Responsibilities</h1>
+  <table>
+    <thead>
+      <tr><th>Role</th><th>Responsibility</th><th>Key Screens</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><span class="badge-role">CLUB_COORDINATOR</span></td>
+          <td>Creates preliminary + final proposals for a club; submits post-event report + bills.</td>
+          <td>Create Event, My Proposals, Details</td></tr>
+      <tr><td><span class="badge-role">GS</span></td>
+          <td>General Secretary — first approver for club proposals; owns board-level events.</td>
+          <td>Pending Approvals, Board Analytics</td></tr>
+      <tr><td><span class="badge-role">VICE_PRESIDENT</span></td>
+          <td>Second institute-level approver.</td>
+          <td>Pending Approvals, Institute Overview</td></tr>
+      <tr><td><span class="badge-role">PRESIDENT</span></td>
+          <td>Third institute-level approver.</td>
+          <td>Pending Approvals</td></tr>
+      <tr><td><span class="badge-role">SA_OFFICE</span></td>
+          <td>Student Affairs verification; financial verification of bills.</td>
+          <td>Verification Panel, Financial Records, Counselling</td></tr>
+      <tr><td><span class="badge-role">FACULTY_COORDINATOR</span></td>
+          <td>Faculty oversight for a board; first reviewer of settlements.</td>
+          <td>Review Panel, Financial Records</td></tr>
+      <tr><td><span class="badge-role">ADSA</span></td>
+          <td>Associate Dean Student Affairs — final approval gate.</td>
+          <td>Final Approvals, Budget Release</td></tr>
+      <tr><td><span class="badge-role">FINANCE_OFFICE</span></td>
+          <td>Releases reimbursement and closes the settlement.</td>
+          <td>Reimbursements, Board Budgets</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ===================== 6. WORKFLOW ===================== -->
+<section class="slide">
+  <h1>4. Approval Workflow</h1>
+  <h2>4.1 Preliminary &amp; Final Proposal Chain</h2>
+  <div class="mermaid">
+flowchart LR
+  A[Club Coordinator<br/>Creates Proposal] --&gt; B[GS<br/>Review]
+  B --&gt; C[Vice President]
+  C --&gt; D[President]
+  D --&gt; E[SA Office]
+  E --&gt; F[Faculty Coordinator]
+  F --&gt; G[ADSA]
+  G --&gt; H{{PRELIM_APPROVED<br/>or APPROVED}}
+  style H fill:#10b981,color:#fff
+  </div>
+  <h2>4.2 Post-Event Settlement Chain</h2>
+  <div class="mermaid">
+flowchart LR
+  P[Coordinator<br/>Submits Report + Bills] --&gt; Q[Faculty Coordinator<br/>Verifies]
+  Q --&gt; R[SA Office<br/>Financial Check]
+  R --&gt; S[ADSA<br/>Approves]
+  S --&gt; T[Finance Office<br/>Releases Reimbursement]
+  T --&gt; U{{COMPLETED<br/>Board budget updated}}
+  style U fill:#10b981,color:#fff
+  </div>
+</section>
+
+<!-- ===================== 7. DB ER ===================== -->
+<section class="slide">
+  <h1>5. Database Schema</h1>
+  <div class="mermaid">
+erDiagram
+  USER ||--o{ EVENT : creates
+  USER { bigint id PK "role, email, club_id, board_id" }
+  CLUB ||--o{ EVENT : owns
+  BOARD ||--o{ CLUB : contains
+  BOARD ||--|| BOARD_BUDGET : has
+  EVENT ||--o| BILL_SETTLEMENT : has
+  EVENT ||--o{ APPROVAL_HISTORY : tracks
+  BILL_SETTLEMENT ||--o{ FUND_DETAIL : collects
+  BILL_SETTLEMENT ||--o{ EXPENSE_ITEM : spends
+  EVENT {
+    bigint id PK
+    string title
+    enum status "PRELIM_PENDING_GS &hellip; COMPLETED"
+    decimal instituteFunds
+    date eventDate
+  }
+  BILL_SETTLEMENT {
+    bigint id PK
+    enum status "FACULTY_PENDING &hellip; COMPLETED"
+    decimal advance
+    decimal totalExpenditure
+    decimal balance
+  }
+  BOARD_BUDGET {
+    bigint id PK
+    decimal totalBudget
+    decimal usedBudget
+    decimal remainingBudget
+  }
+  </div>
+  <p class="caption">Core entities. <code>usedBudget</code> is computed dynamically from COMPLETED settlements.</p>
+</section>
+
+<!-- ===================== 8. LANDING + LOGIN ===================== -->
+<section class="slide">
+  <h1>6. Module Walkthrough &mdash; Entry Points</h1>
+  <div class="two-col">
+    <div>
+      <h3>Landing Page</h3>
+      <img class="screenshot" src="screenshots/01_landing.png" alt="Landing">
+    </div>
+    <div>
+      <h3>Login Page</h3>
+      <img class="screenshot" src="screenshots/02_login.png" alt="Login">
+    </div>
+  </div>
+  <p class="caption">Public entry points. Login returns a role + userId that drive all downstream UI.</p>
+</section>
+
+<!-- ===================== 9. CC DASHBOARD ===================== -->
+<section class="slide">
+  <h1>6.1 Club Coordinator &mdash; Dashboard</h1>
+  <img class="screenshot" src="screenshots/03_cc_dashboard.png" alt="CC dashboard">
+  <p class="caption">Role-specific sidebar: <b>Create Event</b>, <b>My Proposals</b>, <b>Completed Events</b>. Stats &amp; quick actions adapt to the role.</p>
+</section>
+
+<!-- ===================== 10. CC MY PROPOSALS ===================== -->
+<section class="slide">
+  <h1>6.2 Club Coordinator &mdash; My Proposals</h1>
+  <img class="screenshot" src="screenshots/04_cc_myproposal.png" alt="My Proposals">
+  <p class="caption">Live cycle monitoring. Each proposal shows phase, current status, and full approver feedback history.</p>
+</section>
+
+<!-- ===================== 11. CC CREATE ===================== -->
+<section class="slide">
+  <h1>6.3 Club Coordinator &mdash; Create Proposal</h1>
+  <img class="screenshot" src="screenshots/05_cc_createproposal.png" alt="Create proposal">
+  <p class="caption">Two-stage form: <b>Preliminary</b> (idea + objectives) and <b>Final</b> (schedule, budget items, funds breakdown).</p>
+</section>
+
+<!-- ===================== 12. EVENT DETAILS ===================== -->
+<section class="slide">
+  <h1>6.4 Event Details Page (CodeClash 2026)</h1>
+  <img class="screenshot" src="screenshots/06_details_full.png" alt="Event details">
+  <p class="caption">Unified view combining proposal info, schedule, post-event report, and full bill settlement breakdown (funds + itemized expenses).</p>
+</section>
+
+<!-- ===================== 13. GS ===================== -->
+<section class="slide">
+  <h1>6.5 General Secretary &mdash; Dashboard &amp; Pending</h1>
+  <div class="two-col">
+    <div><img class="screenshot" src="screenshots/08_gs_dashboard.png" alt="GS dash"></div>
+    <div><img class="screenshot" src="screenshots/09_gs_pending.png" alt="GS pending"></div>
+  </div>
+  <p class="caption">GS sees board analytics + proposals awaiting first approval, filtered by their board.</p>
+</section>
+
+<!-- ===================== 14. VP / PRESIDENT ===================== -->
+<section class="slide">
+  <h1>6.6 Vice President &amp; President</h1>
+  <div class="two-col">
+    <div>
+      <h3>Vice President</h3>
+      <img class="screenshot" src="screenshots/10_vp_dashboard.png" alt="VP">
+    </div>
+    <div>
+      <h3>President</h3>
+      <img class="screenshot" src="screenshots/11_president_dashboard.png" alt="Pres">
+    </div>
+  </div>
+  <p class="caption">Institute-level approvers with Global History access.</p>
+</section>
+
+<!-- ===================== 15. SA OFFICE ===================== -->
+<section class="slide">
+  <h1>6.7 SA Office &mdash; Verification + Counselling</h1>
+  <div class="two-col">
+    <div><img class="screenshot" src="screenshots/12_sa_dashboard.png" alt="SA dashboard"></div>
+    <div><img class="screenshot" src="screenshots/14_sa_counsel.png" alt="SA counsel"></div>
+  </div>
+  <p class="caption">SA has the widest reach: verification panel, counselling sessions, full financial records.</p>
+</section>
+
+<!-- ===================== 16. SA FINANCE ===================== -->
+<section class="slide">
+  <h1>6.8 SA Office &mdash; Financial Records &amp; Past Events</h1>
+  <div class="two-col">
+    <div><img class="screenshot" src="screenshots/13_sa_finance.png" alt="SA fin"></div>
+    <div><img class="screenshot" src="screenshots/15_sa_pastevents.png" alt="SA past"></div>
+  </div>
+  <p class="caption">SA can audit bills + reports per club and see global past-event history.</p>
+</section>
+
+<!-- ===================== 17. FACULTY ===================== -->
+<section class="slide">
+  <h1>6.9 Faculty Coordinator</h1>
+  <div class="two-col">
+    <div><img class="screenshot" src="screenshots/16_faculty_dashboard.png" alt="Faculty dashboard"></div>
+    <div><img class="screenshot" src="screenshots/17_faculty_finance.png" alt="Faculty fin"></div>
+  </div>
+  <p class="caption">Faculty sees own-board events and settlements awaiting their verification.</p>
+</section>
+
+<!-- ===================== 18. ADSA ===================== -->
+<section class="slide">
+  <h1>6.10 ADSA &mdash; Final Gate</h1>
+  <div class="two-col">
+    <div><img class="screenshot" src="screenshots/18_adsa_dashboard.png" alt="ADSA dashboard"></div>
+    <div><img class="screenshot" src="screenshots/19_adsa_finance.png" alt="ADSA fin"></div>
+  </div>
+  <p class="caption">ADSA is the final approver before Finance releases reimbursement.</p>
+</section>
+
+<!-- ===================== 19. FINANCE ===================== -->
+<section class="slide">
+  <h1>6.11 Finance Office &mdash; Reimbursement &amp; Live Board Budgets</h1>
+  <img class="screenshot" src="screenshots/21_finance_budgets.png" alt="Finance budgets">
+  <p class="caption">Live board-level budget tracker. <b>Used</b> is aggregated from every COMPLETED / VERIFIED_AND_CLOSED settlement automatically.</p>
+</section>
+
+<!-- ===================== 20. SETTLEMENT FLOW ===================== -->
+<section class="slide">
+  <h1>7. Financial Settlement &amp; Budget Tracking</h1>
+  <h2>Numbers from a Real Seeded Event (CodeClash 2026)</h2>
+  <div class="stat-row">
+    <div class="stat"><div class="num">&#8377;95,000</div><div class="lbl">Total Collection</div></div>
+    <div class="stat"><div class="num">&#8377;10,000</div><div class="lbl">Advance Taken</div></div>
+    <div class="stat"><div class="num">&#8377;92,000</div><div class="lbl">Total Expenditure</div></div>
+    <div class="stat"><div class="num">&#8377;3,000</div><div class="lbl">Balance Returned</div></div>
+  </div>
+  <h2>Board Budget Snapshot</h2>
+  <table>
+    <tr><th>Board</th><th>Allocated</th><th>Used</th><th>Remaining</th></tr>
+    <tr><td>Technical</td><td>&#8377;5,00,000</td><td>&#8377;40,000</td><td>&#8377;4,60,000</td></tr>
+    <tr><td>Cultural</td><td>&#8377;6,00,000</td><td>&#8377;0</td><td>&#8377;6,00,000</td></tr>
+    <tr><td>Sports</td><td>&#8377;3,00,000</td><td>&#8377;0</td><td>&#8377;3,00,000</td></tr>
+    <tr><td>Welfare</td><td>&#8377;2,50,000</td><td>&#8377;0</td><td>&#8377;2,50,000</td></tr>
+  </table>
+  <div class="note">Used budget is <b>computed at request time</b> by summing <code>instituteFunds</code> from all terminal-state settlements — never drifts out of sync.</div>
+</section>
+
+<!-- ===================== 21. TECH STACK ===================== -->
+<section class="slide">
+  <h1>8. Technology Stack</h1>
+  <div class="tech-grid">
+    <div class="tech-card"><h4>Frontend</h4><p>HTML5 + CSS3, Vanilla JS (modular), Font Awesome 6, Inter font family.</p></div>
+    <div class="tech-card"><h4>Backend</h4><p>Spring Boot 4.0.3, Java 21, Spring Data JPA, Hibernate 7.2.</p></div>
+    <div class="tech-card"><h4>Database</h4><p>MySQL 8.0.45, schema auto-managed via <code>ddl-auto=update</code>.</p></div>
+    <div class="tech-card"><h4>API Style</h4><p>REST + JSON. Stateless. Simple <code>Authorization: &lt;userId&gt;</code> header.</p></div>
+    <div class="tech-card"><h4>Build</h4><p>Maven wrapper (<code>mvnw</code>). Dev-loop via <code>spring-boot:run</code>.</p></div>
+    <div class="tech-card"><h4>Static Serving</h4><p>Project-root HTML served via <code>StaticResourceConfig</code> &mdash; instant edits, no rebuild.</p></div>
+    <div class="tech-card"><h4>Test Suite</h4><p>PowerShell integration scripts + Playwright browser checks across 8 roles.</p></div>
+    <div class="tech-card"><h4>Seed Data</h4><p>12 users, 4 boards, 3 clubs, 1 complete event (CodeClash 2026) via <code>seed_full.ps1</code>.</p></div>
+    <div class="tech-card"><h4>Version Control</h4><p>Git. One commit per logical change.</p></div>
+  </div>
+</section>
+
+<!-- ===================== 22. TESTING ===================== -->
+<section class="slide">
+  <h1>9. Testing &amp; Verification</h1>
+  <div class="stat-row">
+    <div class="stat"><div class="num">8</div><div class="lbl">User Roles Tested</div></div>
+    <div class="stat"><div class="num">14</div><div class="lbl">Static Pages Verified</div></div>
+    <div class="stat"><div class="num">49</div><div class="lbl">API Calls Verified</div></div>
+    <div class="stat"><div class="num">100%</div><div class="lbl">HTTP 200 Rate</div></div>
+  </div>
+  <h2>Test Matrix</h2>
+  <table>
+    <tr><th>Role</th><th>Dashboard</th><th>Module Access</th><th>Status</th></tr>
+    <tr><td>Club Coordinator</td><td>✅</td><td>Create / My Proposals / Details / Past Events</td><td><span class="badge-ok">PASS</span></td></tr>
+    <tr><td>General Secretary</td><td>✅</td><td>Pending / Board Analytics / Board History</td><td><span class="badge-ok">PASS</span></td></tr>
+    <tr><td>Vice President</td><td>✅</td><td>Pending / Institute Overview / Global History</td><td><span class="badge-ok">PASS</span></td></tr>
+    <tr><td>President</td><td>✅</td><td>Pending / Institute Overview / Global History</td><td><span class="badge-ok">PASS</span></td></tr>
+    <tr><td>SA Office</td><td>✅</td><td>Verification / Finance / Counselling / Past Events</td><td><span class="badge-ok">PASS</span></td></tr>
+    <tr><td>Faculty Coordinator</td><td>✅</td><td>Review / Finance / Board History</td><td><span class="badge-ok">PASS</span></td></tr>
+    <tr><td>ADSA</td><td>✅</td><td>Final Approvals / Budget Release</td><td><span class="badge-ok">PASS</span></td></tr>
+    <tr><td>Finance Office</td><td>✅</td><td>Reimbursements / Board Budgets</td><td><span class="badge-ok">PASS</span></td></tr>
+  </table>
+</section>
+
+<!-- ===================== 23. BOARD REPORTS ===================== -->
+<section class="slide">
+  <h1>10. Cross-Cutting: Board Analytics</h1>
+  <img class="screenshot" src="screenshots/22_board_reports.png" alt="Board reports">
+  <p class="caption">Board-level aggregate reporting shared by GS, Faculty, VP, and President roles.</p>
+</section>
+
+<!-- ===================== 24. FEATURES SUMMARY ===================== -->
+<section class="slide">
+  <h1>11. Key Features Summary</h1>
+  <ul style="font-size:18px; line-height:1.9;">
+    <li>✅ <b>Dual-stage proposal</b> (Preliminary + Final) with different validation rules</li>
+    <li>✅ <b>6-step approval chain</b> + <b>4-step settlement chain</b> with full history</li>
+    <li>✅ <b>Role-gated UI</b> — sidebar, buttons, and API all respect role</li>
+    <li>✅ <b>Live board-budget computation</b> — no stale counters</li>
+    <li>✅ <b>Post-event reporting</b> — summary, participants, expenditure, uploaded report link</li>
+    <li>✅ <b>Itemized settlement</b> — multi-source funds + multi-row expenses, each with receipt link</li>
+    <li>✅ <b>Unified event-details page</b> — every role can drill into any event they are authorized for</li>
+    <li>✅ <b>Dynamic static serving</b> — edit HTML/JS/CSS without restarting the server</li>
+    <li>✅ <b>Seed script + Playwright matrix</b> for reproducible end-to-end verification</li>
+  </ul>
+</section>
+
+<!-- ===================== 25. THANK YOU ===================== -->
+<section class="slide cover">
+  <h1 style="font-size:72px;">Thank You</h1>
+  <h2>Questions &amp; Discussion</h2>
+  <p style="font-size:20px; max-width:700px; color:#e0e7ff; margin-top:40px;">
+    SGMS &mdash; Student Governance Management System<br>
+    A complete digital transformation of the student event lifecycle.
+  </p>
+  <div class="meta">
+    <span class="badge">localhost:8080</span>
+    <span class="badge">Spring Boot</span>
+    <span class="badge">MySQL</span>
+    <span class="badge">8 Roles</span>
+    <span class="badge">14 Pages</span>
+  </div>
+</section>
+
+</body>
+</html>

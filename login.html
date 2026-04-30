@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>SGMS Login</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: linear-gradient(to right, #1e3c72, #2a5298);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .login-box {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            width: 300px;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background: #1e3c72;
+            color: white;
+            border: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="login-box">
+        <h2 id="loginTitle">SGMS Login</h2>
+        <input type="email" placeholder="Gmail Address" id="email" required>
+        <input type="password" placeholder="Password" id="password" required>
+        <select id="role" onchange="toggleClubSelect()">
+            <option value="COORDINATOR">Club Coordinator</option>
+            <option value="GS_BOARD">General Secretary of a Board</option>
+            <option value="SA">SA Office</option>
+            <option value="FACULTY">Faculty Coordinator</option>
+            <option value="ADSA">ADSA</option>
+            <option value="FINANCE_OFFICE">Finance Office</option>
+            <option value="VP">Vice President</option>
+            <option value="PRESIDENT">President</option>
+        </select>
+
+        <select id="boardSelect" style="display: none;" onchange="populateClubs()">
+            <option value="" disabled selected>Select Your Board</option>
+            <option value="Technical Board">Technical Board</option>
+            <option value="Cultural Board">Cultural Board</option>
+            <option value="Sports Board">Sports Board</option>
+            <option value="Welfare Board">Welfare Board</option>
+        </select>
+
+        <select id="club" style="display: none;">
+            <option value="" disabled selected>Select Your Club</option>
+            <!-- Dynamically populated via Javascript -->
+        </select>
+
+        <button onclick="login()">Login</button>
+        <a href="index.html"
+            style="display:block; text-align:center; margin-top:14px; color:#1e3c72; font-size:14px; text-decoration:none; font-weight:600;">←
+            Back to Home</a>
+    </div>
+
+    <script>
+        const boardData = {
+            'Technical Board': [
+                'Programming Club',
+                'Techno Crats',
+                'Mavericks- The Machine Learning Society'
+            ],
+            'Cultural Board': [
+                'Dance Club',
+                'Photography Club',
+                'Music Club',
+                'Movie Club',
+                'Literary Club',
+                'Quiz Club',
+                'Drama Club',
+                'Fine Arts Club',
+                'Reading Club'
+            ],
+            'Sports Board': [
+                'Outdoor Club',
+                'Indoor Club'
+            ],
+            'Welfare Board': [
+                'Eco & Outreach Club',
+                'Health Club',
+                'Girls\' Empowerment Group (GEG)'
+            ]
+        };
+
+        function populateClubs() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const manualBoard = document.getElementById("boardSelect") ? document.getElementById("boardSelect").value : null;
+            const selectedBoard = urlParams.get('board') || manualBoard;
+            const clubSelect = document.getElementById("club");
+
+            // Clear existing options except the placeholder
+            clubSelect.innerHTML = '<option value="" disabled selected>Select Your Club</option>';
+
+            if (selectedBoard && boardData[selectedBoard]) {
+                const clubs = boardData[selectedBoard];
+                clubs.forEach(clubName => {
+                    let option = document.createElement("option");
+                    option.value = clubName;
+                    option.text = clubName;
+                    clubSelect.appendChild(option);
+                });
+            } else {
+                let option = document.createElement("option");
+                option.text = "Please select a Board first";
+                option.disabled = true;
+                clubSelect.appendChild(option);
+            }
+        }
+
+        function toggleClubSelect() {
+            let role = document.getElementById("role").value;
+            let clubSelect = document.getElementById("club");
+            let boardSelect = document.getElementById("boardSelect");
+
+            if (role === "COORDINATOR") {
+                boardSelect.style.display = "block";
+                clubSelect.style.display = "block";
+            } else if (role === "GS_BOARD" || role === "FACULTY") {
+                clubSelect.style.display = "none";
+                clubSelect.value = "";
+                boardSelect.style.display = "block";
+            } else {
+                clubSelect.style.display = "none";
+                clubSelect.value = "";
+                boardSelect.style.display = "none";
+                boardSelect.value = "";
+            }
+        }
+
+        // Initialize display correct state on page load
+        window.onload = function () {
+            const urlParams = new URLSearchParams(window.location.search);
+            const selectedBoard = urlParams.get('board');
+            if (selectedBoard) {
+                document.getElementById('loginTitle').innerText = `Login to ${selectedBoard}`;
+            }
+
+            populateClubs();
+            toggleClubSelect();
+        };
+
+        function login() {
+            let email = document.getElementById("email").value;
+            let password = document.getElementById("password").value;
+            let role = document.getElementById("role").value;
+            let club = document.getElementById("club").value;
+
+            let loginUrlParams = new URLSearchParams(window.location.search);
+            let loginSelectedBoard = loginUrlParams.get('board');
+
+            if (!email || !password) {
+                alert("Please enter both Gmail address and password.");
+                return;
+            }
+
+            if (!email.toLowerCase().endsWith("@gmail.com")) {
+                alert("Please use a valid Gmail address (@gmail.com).");
+                return;
+            }
+
+            if (role === "COORDINATOR" && !club) {
+                alert("Please select your assigned club.");
+                return;
+            }
+
+            let manualBoard = document.getElementById("boardSelect").value;
+            let activeBoard = loginSelectedBoard || manualBoard;
+
+            // Validate role if logging in from a board page
+            if (activeBoard) {
+                if (!["COORDINATOR", "GS_BOARD", "FACULTY"].includes(role)) {
+                    alert(`The role '${role}' cannot be assigned directly to a specific board. Please log in from the main portal.`);
+                    return;
+                }
+            }
+
+            sessionStorage.setItem("role", role);
+            sessionStorage.setItem("userEmail", email);
+            if (role === "COORDINATOR") {
+                sessionStorage.setItem("club", club);
+            } else {
+                sessionStorage.removeItem("club");
+            }
+
+            // Map data.sql dummy users
+            let uid = "1";
+            if (role === "COORDINATOR") {
+                if (club === "Dance Club") uid = "2";
+                else if (club === "Outdoor Club") uid = "3";
+                else uid = "1"; // Programming Club
+            } else if (role === "GS_BOARD") {
+                if (activeBoard === "Cultural Board") uid = "5";
+                else uid = "4"; // GS Tech
+            } else if (role === "FACULTY") {
+                if (activeBoard === "Cultural Board") uid = "7"; // Faculty Cult
+                else uid = "6"; // Faculty Tech
+            } else if (role === "SA") {
+                uid = "8";
+            } else if (role === "ADSA") {
+                uid = "9";
+            } else if (role === "FINANCE_OFFICE") {
+                uid = "12";
+            } else if (role === "PRESIDENT") {
+                uid = "10";
+            } else if (role === "VP" || role === "VICE_PRESIDENT") {
+                uid = "11";
+            }
+            sessionStorage.setItem("userId", uid);
+
+            // Save the board context
+            if (activeBoard) {
+                sessionStorage.setItem("boardContext", activeBoard);
+            } else {
+                sessionStorage.removeItem("boardContext");
+            }
+
+            window.location.href = "dashboard.html";
+        }
+    </script>
+
+</body>
+
+</html>

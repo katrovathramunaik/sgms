@@ -1,0 +1,1417 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>SGMS User Manual</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;1,300;1,400&family=Source+Sans+3:wght@400;600;700&display=swap');
+
+        :root {
+            --primary: #1a3a5c;
+            --accent: #2e6da4;
+            --light: #f0f4f8;
+            --border: #c9d9e8;
+            --text: #1c1c2e;
+            --muted: #4a5568;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Merriweather', Georgia, serif;
+            font-size: 11.5pt;
+            color: var(--text);
+            background: #fff;
+            line-height: 1.85;
+        }
+
+        /* ── Cover Page ── */
+        .cover {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            text-align: center;
+            padding: 60px 80px;
+            background: linear-gradient(160deg, #0d2137 0%, #1a3a5c 60%, #2e6da4 100%);
+            color: #fff;
+            page-break-after: always;
+        }
+
+        .cover .institute {
+            font-family: 'Source Sans 3', sans-serif;
+            font-size: 13pt;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #a8c4e0;
+            margin-bottom: 50px;
+        }
+
+        .cover h1 {
+            font-size: 36pt;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 16px;
+            color: #fff;
+        }
+
+        .cover .subtitle {
+            font-size: 15pt;
+            font-weight: 300;
+            font-style: italic;
+            color: #c5d9ed;
+            margin-bottom: 60px;
+        }
+
+        .cover .divider {
+            width: 80px;
+            height: 3px;
+            background: #4da3e0;
+            margin: 0 auto 50px;
+        }
+
+        .cover .meta {
+            font-family: 'Source Sans 3', sans-serif;
+            font-size: 11pt;
+            color: #a8c4e0;
+            line-height: 2;
+        }
+
+        .cover .meta strong {
+            color: #fff;
+        }
+
+        /* ── Page Layout ── */
+        .page {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 50px 60px;
+        }
+
+        /* ── TOC ── */
+        .toc-page {
+            page-break-after: always;
+        }
+
+        .toc-title {
+            font-family: 'Source Sans 3', sans-serif;
+            font-size: 22pt;
+            font-weight: 700;
+            color: var(--primary);
+            border-bottom: 3px solid var(--accent);
+            padding-bottom: 10px;
+            margin-bottom: 32px;
+        }
+
+        .toc-entry {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            padding: 8px 0;
+            border-bottom: 1px dotted var(--border);
+            font-family: 'Source Sans 3', sans-serif;
+            font-size: 11pt;
+        }
+
+        .toc-entry .toc-num {
+            font-weight: 700;
+            color: var(--accent);
+            margin-right: 12px;
+            min-width: 30px;
+        }
+
+        .toc-entry .toc-label {
+            flex: 1;
+        }
+
+        /* ── Chapter Headers ── */
+        .chapter {
+            page-break-before: always;
+        }
+
+        .chapter-number {
+            font-family: 'Source Sans 3', sans-serif;
+            font-size: 10pt;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--accent);
+            margin-bottom: 6px;
+        }
+
+        h1.chapter-title {
+            font-size: 24pt;
+            font-weight: 700;
+            color: var(--primary);
+            line-height: 1.2;
+            margin-bottom: 6px;
+        }
+
+        .chapter-rule {
+            height: 3px;
+            background: linear-gradient(to right, var(--accent), transparent);
+            margin-bottom: 30px;
+        }
+
+        /* ── Section Headers ── */
+        h2 {
+            font-family: 'Source Sans 3', sans-serif;
+            font-size: 14pt;
+            font-weight: 700;
+            color: var(--primary);
+            margin-top: 36px;
+            margin-bottom: 12px;
+            padding-left: 14px;
+            border-left: 4px solid var(--accent);
+        }
+
+        h3 {
+            font-family: 'Source Sans 3', sans-serif;
+            font-size: 11.5pt;
+            font-weight: 700;
+            color: var(--muted);
+            margin-top: 24px;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* ── Paragraphs ── */
+        p {
+            margin-bottom: 14px;
+            text-align: justify;
+            hyphens: auto;
+        }
+
+        /* ── Lists ── */
+        ul,
+        ol {
+            padding-left: 26px;
+            margin-bottom: 16px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        /* ── Code / Command blocks ── */
+        .code-block {
+            background: #f0f4f8;
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--accent);
+            border-radius: 4px;
+            padding: 14px 18px;
+            font-family: 'Courier New', monospace;
+            font-size: 10pt;
+            color: #1a2a3a;
+            margin: 16px 0;
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+
+        /* ── Info / Note boxes ── */
+        .note-box {
+            background: #e8f4fd;
+            border: 1px solid #b3d7f0;
+            border-left: 5px solid var(--accent);
+            border-radius: 6px;
+            padding: 14px 18px;
+            margin: 18px 0;
+            font-size: 10.5pt;
+        }
+
+        .note-box .note-label {
+            font-family: 'Source Sans 3', sans-serif;
+            font-weight: 700;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 9pt;
+            margin-bottom: 4px;
+        }
+
+        .warn-box {
+            background: #fff8e6;
+            border: 1px solid #f5d080;
+            border-left: 5px solid #d4a017;
+            border-radius: 6px;
+            padding: 14px 18px;
+            margin: 18px 0;
+            font-size: 10.5pt;
+        }
+
+        .warn-box .note-label {
+            color: #a07800;
+        }
+
+        /* ── Tables ── */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-family: 'Source Sans 3', sans-serif;
+            font-size: 10.5pt;
+        }
+
+        thead tr {
+            background: var(--primary);
+            color: #fff;
+        }
+
+        thead th {
+            padding: 10px 14px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        tbody tr:nth-child(even) {
+            background: #f0f4f8;
+        }
+
+        tbody tr:nth-child(odd) {
+            background: #fff;
+        }
+
+        tbody td {
+            padding: 9px 14px;
+            border-bottom: 1px solid var(--border);
+            vertical-align: top;
+        }
+
+        /* ── Workflow diagram ── */
+        .workflow {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px;
+            margin: 20px 0;
+            background: var(--light);
+            padding: 18px 20px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+        }
+
+        .wf-step {
+            background: var(--accent);
+            color: #fff;
+            padding: 7px 14px;
+            border-radius: 20px;
+            font-family: 'Source Sans 3', sans-serif;
+            font-size: 10pt;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .wf-arrow {
+            font-size: 16pt;
+            color: var(--muted);
+            line-height: 1;
+        }
+
+        /* ── Step badge ── */
+        .step-badge {
+            display: inline-block;
+            background: var(--primary);
+            color: #fff;
+            font-family: 'Source Sans 3', sans-serif;
+            font-weight: 700;
+            font-size: 9pt;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 22px;
+            margin-right: 8px;
+            vertical-align: middle;
+            flex-shrink: 0;
+        }
+
+        .step-row {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 12px;
+        }
+
+        /* ── Role cards ── */
+        .role-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            margin: 20px 0;
+        }
+
+        .role-card {
+            background: var(--light);
+            border: 1px solid var(--border);
+            border-top: 4px solid var(--accent);
+            border-radius: 8px;
+            padding: 14px 16px;
+        }
+
+        .role-card .role-name {
+            font-family: 'Source Sans 3', sans-serif;
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 11pt;
+            margin-bottom: 6px;
+        }
+
+        .role-card .role-code {
+            font-family: 'Courier New', monospace;
+            font-size: 9pt;
+            color: var(--accent);
+            background: #dde9f5;
+            padding: 2px 7px;
+            border-radius: 4px;
+            display: inline-block;
+            margin-bottom: 8px;
+        }
+
+        .role-card p {
+            font-size: 10pt;
+            color: var(--muted);
+            margin: 0;
+            text-align: left;
+        }
+
+        /* ── Footer ── */
+        .page-footer {
+            text-align: center;
+            font-family: 'Source Sans 3', sans-serif;
+            font-size: 9pt;
+            color: #999;
+            margin-top: 60px;
+            padding-top: 14px;
+            border-top: 1px solid var(--border);
+        }
+
+        /* ── Print ── */
+        @media print {
+            body {
+                font-size: 11pt;
+            }
+
+            .cover {
+                min-height: 100vh;
+            }
+
+            .no-print {
+                display: none !important;
+            }
+        }
+
+        /* ── Print button ── */
+        .print-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--accent);
+            color: #fff;
+            border: none;
+            padding: 14px 26px;
+            border-radius: 30px;
+            font-family: 'Source Sans 3', sans-serif;
+            font-size: 13pt;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 6px 20px rgba(46, 109, 164, 0.4);
+            z-index: 999;
+        }
+
+        .print-btn:hover {
+            background: var(--primary);
+        }
+    </style>
+</head>
+
+<body>
+
+    <button class="print-btn no-print" onclick="window.print()">🖨️ Save as PDF</button>
+
+    <!-- ══════════════════════════════════════════
+     COVER PAGE
+════════════════════════════════════════════ -->
+    <div class="cover">
+        <div class="institute">Indian Institute of Information Technology Guwahati</div>
+        <h1>Student Gymkhana<br>Management System</h1>
+        <div class="subtitle">User &amp; Installation Manual</div>
+        <div class="divider"></div>
+        <div class="meta">
+            <strong>Version:</strong> 1.0<br>
+            <strong>Prepared for:</strong> Students' Gymkhana Council, IIIT Guwahati<br>
+            <strong>Platform:</strong> SGMS — Web-Based Event Management Portal
+        </div>
+    </div>
+
+
+    <!-- ══════════════════════════════════════════
+     TABLE OF CONTENTS
+════════════════════════════════════════════ -->
+    <div class="page toc-page">
+        <div class="toc-title">Table of Contents</div>
+
+        <div class="toc-entry"><span><span class="toc-num">1</span><span class="toc-label">Introduction</span></span>
+        </div>
+        <div class="toc-entry"><span><span class="toc-num">2</span><span class="toc-label">System
+                    Requirements</span></span></div>
+        <div class="toc-entry"><span><span class="toc-num">3</span><span class="toc-label">Installation
+                    Steps</span></span></div>
+        <div class="toc-entry"><span><span class="toc-num">4</span><span class="toc-label">Database Setup</span></span>
+        </div>
+        <div class="toc-entry"><span><span class="toc-num">5</span><span class="toc-label">How to Run the
+                    Application</span></span></div>
+        <div class="toc-entry"><span><span class="toc-num">6</span><span class="toc-label">User Roles &amp;
+                    Login</span></span></div>
+        <div class="toc-entry"><span><span class="toc-num">7</span><span class="toc-label">Features Usage</span></span>
+        </div>
+        <div class="toc-entry"><span><span class="toc-num">8</span><span class="toc-label">Screenshots &amp; UI
+                    Overview</span></span></div>
+        <div class="toc-entry"><span><span class="toc-num">A</span><span class="toc-label">Appendix A — API Quick
+                    Reference</span></span></div>
+        <div class="toc-entry"><span><span class="toc-num">B</span><span class="toc-label">Appendix B — Troubleshooting
+                    Guide</span></span></div>
+
+        <div class="page-footer">SGMS — Student Gymkhana Management System &nbsp;|&nbsp; IIIT Guwahati</div>
+    </div>
+
+
+    <!-- ══════════════════════════════════════════
+     CHAPTER 1 — INTRODUCTION
+════════════════════════════════════════════ -->
+    <div class="page chapter">
+        <div class="chapter-number">Chapter 1</div>
+        <h1 class="chapter-title">Introduction</h1>
+        <div class="chapter-rule"></div>
+
+        <p>
+            The <strong>Student Gymkhana Management System (SGMS)</strong> is a web-based platform built to serve the
+            Students'
+            Gymkhana Council of the Indian Institute of Information Technology Guwahati. It was developed to replace the
+            traditional paper-based processes for event management, bringing transparency, accountability, and
+            efficiency to
+            every step of the student club activity lifecycle.
+        </p>
+
+        <p>
+            Before SGMS, event coordinators relied on physical forms and in-person approvals — a process that was slow,
+            prone to errors, and difficult to track. SGMS eliminates these bottlenecks by offering a centralised digital
+            portal where a proposal can be submitted, reviewed, approved, and financially settled entirely online.
+        </p>
+
+        <h2>What the System Does</h2>
+
+        <p>
+            At its core, SGMS manages the journey of an event from idea to financial closure. A club coordinator submits
+            an event proposal with all relevant details — event name, date, venue, expected participants, and budget
+            requirements. This proposal then travels through a multi-level approval chain involving the General
+            Secretary
+            of the relevant board, a Faculty Coordinator, the SA Office, the ADSA, the Vice President, and finally the
+            President of the Gymkhana Council. Each level has the authority to approve or reject the proposal.
+        </p>
+
+        <p>
+            Once an event is held, the coordinator submits a post-event report documenting attendee count, actual
+            expenditure, event highlights, and a link to supporting media such as photos and invoices. The Finance
+            Office
+            then reviews the submitted bills and disburses the final settlement accordingly.
+        </p>
+
+        <h2>Boards &amp; Clubs</h2>
+
+        <p>
+            The Gymkhana Council is organised into four boards, each comprising a set of clubs:
+        </p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Board</th>
+                    <th>Clubs Under This Board</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>⚙️ Technical Board</strong></td>
+                    <td>Programming Club, Techno Crats, Mavericks — The Machine Learning Society</td>
+                </tr>
+                <tr>
+                    <td><strong>🎭 Cultural Board</strong></td>
+                    <td>Dance Club, Photography Club, Music Club, Movie Club, Literary Club, Quiz Club, Drama Club, Fine
+                        Arts Club, Reading Club</td>
+                </tr>
+                <tr>
+                    <td><strong>🏆 Sports Board</strong></td>
+                    <td>Outdoor Club, Indoor Club</td>
+                </tr>
+                <tr>
+                    <td><strong>🤝 Welfare Board</strong></td>
+                    <td>Eco &amp; Outreach Club, Health Club, Girls' Empowerment Group (GEG)</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="page-footer">SGMS — Student Gymkhana Management System &nbsp;|&nbsp; IIIT Guwahati</div>
+    </div>
+
+
+    <!-- ══════════════════════════════════════════
+     CHAPTER 2 — SYSTEM REQUIREMENTS
+════════════════════════════════════════════ -->
+    <div class="page chapter">
+        <div class="chapter-number">Chapter 2</div>
+        <h1 class="chapter-title">System Requirements</h1>
+        <div class="chapter-rule"></div>
+
+        <p>
+            Before setting up SGMS, please ensure that your machine meets the following requirements. The system is
+            designed to run on any modern desktop or laptop environment running Windows, Linux, or macOS.
+        </p>
+
+        <h2>Hardware Requirements</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Component</th>
+                    <th>Minimum</th>
+                    <th>Recommended</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>RAM</td>
+                    <td>4 GB</td>
+                    <td>8 GB or more</td>
+                </tr>
+                <tr>
+                    <td>Storage</td>
+                    <td>2 GB free space</td>
+                    <td>5 GB free space</td>
+                </tr>
+                <tr>
+                    <td>Processor</td>
+                    <td>Dual-core, 1.8 GHz</td>
+                    <td>Quad-core, 2.5 GHz+</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2>Software Requirements</h2>
+
+        <p>
+            The backend of SGMS is built with Java and Spring Boot, which means Java must be installed before the
+            server can run. The database layer uses MySQL. No additional server software is needed; everything else
+            runs in the browser.
+        </p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Software</th>
+                    <th>Minimum Version</th>
+                    <th>Purpose</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Java JDK</td>
+                    <td>JDK 17 (8+ supported)</td>
+                    <td>Runs the Spring Boot application server</td>
+                </tr>
+                <tr>
+                    <td>MySQL Server</td>
+                    <td>8.0+</td>
+                    <td>Stores all event, user, and financial data</td>
+                </tr>
+                <tr>
+                    <td>Maven</td>
+                    <td>3.6+ (bundled via <code>mvnw</code>)</td>
+                    <td>Builds and runs the backend project</td>
+                </tr>
+                <tr>
+                    <td>Web Browser</td>
+                    <td>Chrome / Firefox / Edge (latest)</td>
+                    <td>Displays the frontend interface</td>
+                </tr>
+                <tr>
+                    <td>IDE (Optional)</td>
+                    <td>VS Code / IntelliJ / Eclipse</td>
+                    <td>For development and code browsing</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2>Operating System Compatibility</h2>
+        <ul>
+            <li>Windows 10 / 11</li>
+            <li> Ubuntu 20.04 and later</li>
+            <li> macOS 12 (Monterey) and later</li>
+        </ul>
+
+        <div class="note-box">
+            <div class="note-label">📝 Note</div>
+            The Maven wrapper (<code>mvnw</code> / <code>mvnw.cmd</code>) is bundled with the project, so you do not
+            need to install Maven separately. Java and MySQL are the only mandatory prerequisites.
+        </div>
+
+        <div class="page-footer">SGMS — Student Gymkhana Management System &nbsp;|&nbsp; IIIT Guwahati</div>
+    </div>
+
+
+    <!-- ══════════════════════════════════════════
+     CHAPTER 3 — INSTALLATION STEPS
+════════════════════════════════════════════ -->
+    <div class="page chapter">
+        <div class="chapter-number">Chapter 3</div>
+        <h1 class="chapter-title">Installation Steps</h1>
+        <div class="chapter-rule"></div>
+
+        <p>
+            This chapter walks you through setting up SGMS on your computer from scratch. Follow the steps in order —
+            each one builds on the previous.
+        </p>
+
+        <h2>Step 1 — Install Java JDK</h2>
+
+        <p>
+            SGMS runs on a Java-based backend, so the Java Development Kit must be present on your system. The
+            recommended version is <strong>JDK 17</strong>, available for free from the Eclipse Adoptium project.
+        </p>
+
+        <ol>
+            <li>Visit <strong>https://adoptium.net</strong> and download the JDK 17 installer for your operating system.
+            </li>
+            <li>Run the installer and follow the prompts. Accept the default installation paths unless you have a
+                specific preference.</li>
+            <li>Once installed, open a terminal or command prompt and verify the installation by typing:</li>
+        </ol>
+
+        <div class="code-block">java -version</div>
+
+        <p>
+            You should see output similar to <em>openjdk version "17.x.x"</em>. If you see an error, Java was not added
+            to your system PATH — please refer to the Java documentation for manual PATH configuration.
+        </p>
+
+        <h2>Step 2 — Install MySQL Server</h2>
+
+        <p>
+            MySQL is used as the primary database for SGMS. You need the server to be installed and running locally
+            before starting the backend application.
+        </p>
+
+        <ol>
+            <li>Download MySQL Installer from <strong>https://dev.mysql.com/downloads/installer/</strong></li>
+            <li>During installation, choose <em>MySQL Server 8.0</em> as the product to install.</li>
+            <li>Set a root password when prompted. Make note of this password — you will need it to configure the
+                application.</li>
+            <li>After installation, verify that MySQL is working by running:</li>
+        </ol>
+
+        <div class="code-block">mysql --version</div>
+
+        <p>
+            You should see the MySQL version number printed in the terminal.
+        </p>
+
+        <h2>Step 3 — Configure the Application</h2>
+
+        <p>
+            The backend reads its database credentials from a configuration file. Open the following file in any text
+            editor and update the username and password fields to match your MySQL installation:
+        </p>
+
+        <div class="code-block">backend/src/main/resources/application.properties</div>
+
+        <p>The critical lines to update are:</p>
+
+        <div class="code-block">
+            spring.datasource.url=jdbc:mysql://localhost:3306/sgms?createDatabaseIfNotExist=true&useSSL=false&serverTimezone=UTC
+            spring.datasource.username=root
+            spring.datasource.password=YOUR_MYSQL_PASSWORD_HERE
+            server.port=8080</div>
+
+        <div class="warn-box">
+            <div class="note-label">⚠️ Important</div>
+            Replace <strong>YOUR_MYSQL_PASSWORD_HERE</strong> with the actual root password you set during MySQL
+            installation. Leaving this incorrect will prevent the backend from starting.
+        </div>
+
+        <h2>Step 4 — Open the Project (Optional)</h2>
+
+        <p>
+            If you wish to browse or modify the source code, you can open the project in your preferred IDE:
+        </p>
+
+        <ul>
+            <li><strong>VS Code:</strong> Install the <em>Extension Pack for Java</em>, then go to <em>File → Open
+                    Folder</em> and select the <code>backend/</code> directory.</li>
+            <li><strong>IntelliJ IDEA:</strong> Go to <em>File → Open</em>, select <code>backend/pom.xml</code>, and
+                choose <em>Open as Project</em>.</li>
+            <li><strong>Eclipse:</strong> Go to <em>File → Import → Existing Maven Projects</em> and browse to the
+                <code>backend/</code> folder.
+            </li>
+        </ul>
+
+        <div class="page-footer">SGMS — Student Gymkhana Management System &nbsp;|&nbsp; IIIT Guwahati</div>
+    </div>
+
+
+    <!-- ══════════════════════════════════════════
+     CHAPTER 4 — DATABASE SETUP
+════════════════════════════════════════════ -->
+    <div class="page chapter">
+        <div class="chapter-number">Chapter 4</div>
+        <h1 class="chapter-title">Database Setup</h1>
+        <div class="chapter-rule"></div>
+
+        <p>
+            SGMS uses MySQL as its relational database. The schema is managed automatically by Hibernate — meaning
+            the tables are created or updated on their own the first time the backend starts. However, there are a
+            few things you should understand about how the database is configured and what to do if something needs
+            to be set up manually.
+        </p>
+
+        <h2>Automatic Setup</h2>
+
+        <p>
+            The application is configured with <code>spring.jpa.hibernate.ddl-auto=update</code>, which instructs
+            Hibernate to automatically create or update database tables based on the entity classes defined in the
+            backend code. This means that in most cases, you do not need to manually create any tables. Simply
+            starting the server is enough.
+        </p>
+
+        <p>
+            The database itself is also auto-created if it does not exist, thanks to the
+            <code>createDatabaseIfNotExist=true</code> flag in the connection URL. In other words, as long as MySQL
+            is running and your credentials are correct, the full schema will be ready within seconds of the first
+            application start.
+        </p>
+
+        <h2>Manual Database Creation</h2>
+
+        <p>
+            If you prefer to create the database manually before running the application — or if the auto-creation
+            does not work due to permissions — open a MySQL terminal and run the following commands:
+        </p>
+
+        <div class="code-block">CREATE DATABASE IF NOT EXISTS sgms;
+            USE sgms;</div>
+
+        <p>
+            Once the database exists, Hibernate will handle the rest when the server starts.
+        </p>
+
+        <h2>Importing Seed Data</h2>
+
+        <p>
+            A seed data script is included to populate the database with sample users, boards, clubs, and events for
+            testing purposes. To load the seed data, either run the PowerShell script provided in the project root:
+        </p>
+
+        <div class="code-block">.\seed_full.ps1</div>
+
+        <p>
+            Alternatively, if a <code>data.sql</code> file is present in <code>backend/src/main/resources/</code>,
+            it will be automatically executed on startup when <code>spring.sql.init.mode=always</code> is set in
+            the configuration (which it is by default).
+        </p>
+
+        <h2>Connection Summary</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Setting</th>
+                    <th>Value</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Host</td>
+                    <td>localhost</td>
+                </tr>
+                <tr>
+                    <td>Port</td>
+                    <td>3306 (MySQL default)</td>
+                </tr>
+                <tr>
+                    <td>Database Name</td>
+                    <td>sgms</td>
+                </tr>
+                <tr>
+                    <td>Default Username</td>
+                    <td>root</td>
+                </tr>
+                <tr>
+                    <td>Application API Port</td>
+                    <td>8080</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="page-footer">SGMS — Student Gymkhana Management System &nbsp;|&nbsp; IIIT Guwahati</div>
+    </div>
+
+
+    <!-- ══════════════════════════════════════════
+     CHAPTER 5 — HOW TO RUN
+════════════════════════════════════════════ -->
+    <div class="page chapter">
+        <div class="chapter-number">Chapter 5</div>
+        <h1 class="chapter-title">How to Run the Application</h1>
+        <div class="chapter-rule"></div>
+
+        <p>
+            Running SGMS involves two main components — the <strong>backend server</strong> and the
+            <strong>frontend</strong>. The backend must be running before the frontend can fetch any data. Follow the
+            three steps below in sequence every time you want to start the system.
+        </p>
+
+        <h2>Step 1 — Start MySQL Server</h2>
+
+        <p>
+            Ensure your MySQL service is running before starting the backend. If it is not running, the backend will
+            fail to connect to the database and throw an error.
+        </p>
+
+        <p><strong>On Windows (via Services):</strong></p>
+        <ol>
+            <li>Press <code>Win + R</code>, type <code>services.msc</code>, and press Enter.</li>
+            <li>Scroll to find <strong>MySQL80</strong> in the list.</li>
+            <li>Right-click it and choose <strong>Start</strong>.</li>
+        </ol>
+
+        <p><strong>On Windows (via Command Prompt):</strong></p>
+        <div class="code-block">net start mysql80</div>
+
+        <p><strong>On Linux / macOS:</strong></p>
+        <div class="code-block">sudo systemctl start mysql</div>
+
+        <h2>Step 2 — Start the Backend Server</h2>
+
+        <p>
+            Open a terminal, navigate to the project root folder, and run the appropriate command for your operating
+            system. The project includes a bundled Maven wrapper, so no separate Maven installation is needed.
+        </p>
+
+        <p><strong>Windows:</strong></p>
+        <div class="code-block">cd backend
+            .\mvnw.cmd spring-boot:run</div>
+
+        <p><strong>Linux / macOS:</strong></p>
+        <div class="code-block">cd backend
+            ./mvnw spring-boot:run</div>
+
+        <p>
+            The first startup may take a few minutes as Maven downloads dependencies. Subsequent starts will be
+            significantly faster. You will know the server is ready when you see this message in the terminal:
+        </p>
+
+        <div class="code-block">Started SgmsApplication in X.XXX seconds (JVM running for X.XXX)
+            Tomcat started on port(s): 8080 (http)</div>
+
+        <p>The backend API is now live at: <strong>http://localhost:8080</strong></p>
+
+        <h2>Step 3 — Open the Frontend</h2>
+
+        <p>
+            The frontend is a set of plain HTML files. The easiest way to open them is using the
+            <strong>Live Server</strong> extension in VS Code — right-click <code>index.html</code> and choose
+            <em>Open with Live Server</em>. Alternatively, simply double-click <code>index.html</code> to open it
+            directly in your browser.
+        </p>
+
+        <p>
+            Start from the home page (<code>index.html</code>), navigate to the login page, and sign in with your
+            role to access the dashboard.
+        </p>
+
+        <div class="note-box">
+            <div class="note-label">📝 Tip</div>
+            Do not close the backend terminal while using the application. The frontend communicates with the backend in
+            real-time via API calls. If the backend is stopped, the application will show errors or empty data.
+        </div>
+
+        <div class="page-footer">SGMS — Student Gymkhana Management System &nbsp;|&nbsp; IIIT Guwahati</div>
+    </div>
+
+
+    <!-- ══════════════════════════════════════════
+     CHAPTER 6 — USER ROLES & LOGIN
+════════════════════════════════════════════ -->
+    <div class="page chapter">
+        <div class="chapter-number">Chapter 6</div>
+        <h1 class="chapter-title">User Roles &amp; Login</h1>
+        <div class="chapter-rule"></div>
+
+        <p>
+            SGMS follows a strict role-based access model. Every user who logs into the system is assigned a specific
+            role that determines what data they can see and what actions they can perform. Understanding these roles
+            is key to navigating the system correctly.
+        </p>
+
+        <h2>How to Log In</h2>
+
+        <p>
+            Open <code>login.html</code> in your browser. You will be presented with three fields:
+        </p>
+
+        <ol>
+            <li><strong>Email address</strong> — Enter any valid Gmail address (<code>@gmail.com</code>).</li>
+            <li><strong>Password</strong> — Enter your password (any value is accepted in the development environment).
+            </li>
+            <li><strong>Role</strong> — Choose your role from the dropdown list.</li>
+        </ol>
+
+        <p>
+            If you select <em>Club Coordinator</em>, two additional dropdowns will appear for you to select your
+            Board and then your specific Club. If you select <em>GS of a Board</em> or <em>Faculty Coordinator</em>,
+            only the Board selector will appear. All other roles (SA, VP, President, Finance Office, ADSA) do not
+            require a board or club selection.
+        </p>
+
+        <h2>Available Roles</h2>
+
+        <div class="role-grid">
+            <div class="role-card">
+                <div class="role-name">Club Coordinator</div>
+                <div class="role-code">COORDINATOR</div>
+                <p>Creates and submits event proposals for their assigned club. Also responsible for submitting
+                    post-event reports and bills.</p>
+            </div>
+            <div class="role-card">
+                <div class="role-name">General Secretary</div>
+                <div class="role-code">GS_BOARD</div>
+                <p>First-level approver. Reviews and approves or rejects proposals from clubs within their specific
+                    board.</p>
+            </div>
+            <div class="role-card">
+                <div class="role-name">Faculty Coordinator</div>
+                <div class="role-code">FACULTY</div>
+                <p>Faculty-level approver assigned to a specific board. Reviews proposals that have passed GS approval.
+                </p>
+            </div>
+            <div class="role-card">
+                <div class="role-name">SA Office</div>
+                <div class="role-code">SA</div>
+                <p>Student Affairs Office — institute-wide approver. Reviews reports and oversees all event activity.
+                </p>
+            </div>
+            <div class="role-card">
+                <div class="role-name">ADSA</div>
+                <div class="role-code">ADSA</div>
+                <p>Assistant Director of Student Affairs. Senior-level approver in the proposal chain.</p>
+            </div>
+            <div class="role-card">
+                <div class="role-name">Vice President</div>
+                <div class="role-code">VP</div>
+                <p>Gymkhana Vice President. Near-final authority in the approval hierarchy.</p>
+            </div>
+            <div class="role-card">
+                <div class="role-name">President</div>
+                <div class="role-code">PRESIDENT</div>
+                <p>Gymkhana President. Highest authority — final approver for all proposals.</p>
+            </div>
+            <div class="role-card">
+                <div class="role-name">Finance Office</div>
+                <div class="role-code">FINANCE_OFFICE</div>
+                <p>Reviews submitted bills and processes advance disbursements and final financial settlements for
+                    events.</p>
+            </div>
+        </div>
+
+        <h2>Approval Chain</h2>
+
+        <p>
+            Once a proposal is submitted by a Coordinator, it passes through the following approval chain in order.
+            Every level must approve before it moves to the next:
+        </p>
+
+        <div class="workflow">
+            <div class="wf-step">Coordinator</div>
+            <div class="wf-arrow">→</div>
+            <div class="wf-step">GS Board</div>
+            <div class="wf-arrow">→</div>
+            <div class="wf-step">Faculty</div>
+            <div class="wf-arrow">→</div>
+            <div class="wf-step">SA Office</div>
+            <div class="wf-arrow">→</div>
+            <div class="wf-step">ADSA</div>
+            <div class="wf-arrow">→</div>
+            <div class="wf-step">VP</div>
+            <div class="wf-arrow">→</div>
+            <div class="wf-step">President</div>
+            <div class="wf-arrow">→</div>
+            <div class="wf-step">Finance Office</div>
+        </div>
+
+        <div class="page-footer">SGMS — Student Gymkhana Management System &nbsp;|&nbsp; IIIT Guwahati</div>
+    </div>
+
+
+    <!-- ══════════════════════════════════════════
+     CHAPTER 7 — FEATURES USAGE
+════════════════════════════════════════════ -->
+    <div class="page chapter">
+        <div class="chapter-number">Chapter 7</div>
+        <h1 class="chapter-title">Features Usage</h1>
+        <div class="chapter-rule"></div>
+
+        <p>
+            This chapter explains how to use each major feature of SGMS step by step. Each section is written from
+            the perspective of the role responsible for that action.
+        </p>
+
+        <h2>7.1 — Submitting an Event Proposal <span style="font-size:10pt; color:#888;">(Coordinator)</span></h2>
+
+        <p>
+            Event proposals are the starting point of all activity in SGMS. A club coordinator submits a proposal
+            to initiate the approval process for an upcoming event.
+        </p>
+
+        <ol>
+            <li>Log in as <strong>Club Coordinator</strong>, selecting your board and club from the dropdown menus.</li>
+            <li>From the dashboard sidebar, click <strong>"Create New Proposal"</strong>, or navigate directly to
+                <code>createproposal.html</code>.
+            </li>
+            <li>Fill in all required fields:
+                <ul>
+                    <li><strong>Event Title &amp; Description</strong> — A clear name and summary of the event.</li>
+                    <li><strong>Event Date &amp; Venue</strong> — When and where the event will be held.</li>
+                    <li><strong>Expected Participants</strong> — Estimated number of attendees.</li>
+                    <li><strong>Budget Breakdown</strong> — Enter the advance amount requested, any expected sponsor
+                        contributions, and already-collected funds separately.</li>
+                </ul>
+            </li>
+            <li>Click <strong>"Submit Proposal"</strong>. The system will route it to the GS of your board
+                automatically.</li>
+        </ol>
+
+        <p>
+            You can track the status of your proposal at any time by visiting <strong>"My Proposals"</strong> in the
+            sidebar.
+        </p>
+
+        <h2>7.2 — Approving or Rejecting a Proposal <span style="font-size:10pt; color:#888;">(GS / Faculty / SA / ADSA
+                / VP / President)</span></h2>
+
+        <p>
+            Approvers at each level will see proposals relevant to their authority appear in their pending approvals
+            queue.
+        </p>
+
+        <ol>
+            <li>Log in with your respective role.</li>
+            <li>Click <strong>"Pending Approvals"</strong> in the sidebar, or go to <code>pendingapprovals.html</code>.
+            </li>
+            <li>You will see a list of proposals awaiting your action. Click on any proposal to read its full details.
+            </li>
+            <li>On the proposal detail page (<code>proposal_details.html</code>), review all submitted information
+                including the budget breakdown.</li>
+            <li>Click <strong>"Approve"</strong> to forward the proposal to the next level, or <strong>"Reject"</strong>
+                to send it back to the coordinator with a reason.</li>
+        </ol>
+
+        <div class="note-box">
+            <div class="note-label">📝 Note</div>
+            Each role only sees proposals that have reached their level in the chain. A GS will not see proposals
+            waiting for VP approval, and vice versa.
+        </div>
+
+        <h2>7.3 — Submitting a Post-Event Report <span style="font-size:10pt; color:#888;">(Coordinator)</span></h2>
+
+        <p>
+            Once an event has concluded and the proposal has been fully approved, the coordinator is required to
+            submit a post-event report. This report documents what actually happened and how the budget was spent.
+        </p>
+
+        <ol>
+            <li>Log in as <strong>Club Coordinator</strong>.</li>
+            <li>Navigate to <strong>"Past Events"</strong> (<code>pastevents.html</code>) or <strong>"My
+                    Proposals"</strong> and locate the completed event.</li>
+            <li>Click <strong>"Submit Report"</strong> — you will be taken to <code>submitreport.html</code>.</li>
+            <li>Fill in the report fields:
+                <ul>
+                    <li><strong>Total Attendees</strong> — The actual number of people who participated.</li>
+                    <li><strong>Actual Expenditure (₹)</strong> — The total amount spent during the event.</li>
+                    <li><strong>Event Highlights &amp; Outcomes</strong> — A brief summary of how the event went and its
+                        impact.</li>
+                    <li><strong>Google Drive Link</strong> — A publicly accessible link to photos, invoices, and
+                        supporting documents.</li>
+                </ul>
+            </li>
+            <li>Click <strong>"Submit Report to SA Office"</strong>. The report is forwarded to the SA Office for
+                review.</li>
+        </ol>
+
+        <h2>7.4 — Submitting Bills for Financial Settlement <span
+                style="font-size:10pt; color:#888;">(Coordinator)</span></h2>
+
+        <p>
+            After the post-event report is accepted, the coordinator can submit the bills for financial reimbursement.
+            Navigate to <strong>"My Proposals"</strong> and find the approved event. Click <strong>"Submit
+                Bills"</strong>
+            (or go to <code>bill_settlement.html</code>), provide the expense breakdown and invoice links, then confirm
+            the submission. The request is routed to the Finance Office for processing.
+        </p>
+
+        <h2>7.5 — Processing Financial Settlement <span style="font-size:10pt; color:#888;">(Finance Office)</span></h2>
+
+        <p>
+            The Finance Office is responsible for the final financial closure of an event. Once bills are submitted,
+            they appear in the Finance Office dashboard.
+        </p>
+
+        <ol>
+            <li>Log in as <strong>Finance Office</strong>.</li>
+            <li>The dashboard shows a summary of board-wise budgets and events awaiting settlement.</li>
+            <li>Click on a pending settlement to review the submitted bills and expenditure details.</li>
+            <li>Click <strong>"Settle Funds"</strong> to confirm the disbursement. The event status will update to
+                <strong>COMPLETED</strong>.
+            </li>
+        </ol>
+
+        <div class="page-footer">SGMS — Student Gymkhana Management System &nbsp;|&nbsp; IIIT Guwahati</div>
+    </div>
+
+
+    <!-- ══════════════════════════════════════════
+     CHAPTER 8 — SCREENSHOTS / UI OVERVIEW
+════════════════════════════════════════════ -->
+    <div class="page chapter">
+        <div class="chapter-number">Chapter 8</div>
+        <h1 class="chapter-title">Screenshots &amp; UI Overview</h1>
+        <div class="chapter-rule"></div>
+
+        <p>
+            This chapter provides a visual walkthrough of the key screens in SGMS. Each page has been designed
+            with a focus on clarity, with role-sensitive elements that show or hide based on the logged-in user.
+        </p>
+
+        <h2>Home Page — <code>index.html</code></h2>
+        <p>
+            The public-facing landing page of SGMS. It features a top navigation bar with the IIIT Guwahati logo,
+            a grid of the four gymkhana boards (Technical, Cultural, Sports, Welfare), and a live feed of the most
+            recently approved events pulled from the backend. Visitors can click any board card to explore club
+            activities, or use the <em>Login to SGMS</em> button to access the portal.
+        </p>
+
+        <h2>Login Page — <code>login.html</code></h2>
+        <p>
+            A clean, centred login card set against a deep blue gradient background. Users enter their Gmail address,
+            password, and select their role. The form dynamically shows additional dropdowns (Board, Club) when the
+            Coordinator or GS role is selected. Validation ensures only <code>@gmail.com</code> addresses are accepted
+            and the correct board/club combination is chosen.
+        </p>
+
+        <h2>Dashboard — <code>dashboard.html</code></h2>
+        <p>
+            After logging in, users are taken to their personalised dashboard. The left sidebar (dark navy theme)
+            shows navigation links tailored to the logged-in role. The main area displays stat cards (total proposals,
+            pending approvals, etc.), a table of recent active proposals, an upcoming deadlines panel, and a quick
+            actions section. The sidebar footer shows the logged-in user's name, role, and a logout button.
+        </p>
+
+        <h2>Create Proposal — <code>createproposal.html</code></h2>
+        <p>
+            A structured form for coordinators to submit new event proposals. It includes fields for event name,
+            description, date, venue, expected participants, and a budget section that breaks down the requested
+            advance, sponsor contributions, and already-collected funds separately.
+        </p>
+
+        <h2>Pending Approvals — <code>pendingapprovals.html</code></h2>
+        <p>
+            Available to GS, Faculty, SA, ADSA, VP, and President. Displays a filterable list of proposals that
+            have reached the current approver's level. Each row shows the event name, submitting club, and current
+            status, with an option to click through for full details.
+        </p>
+
+        <h2>Proposal Details — <code>proposal_details.html</code></h2>
+        <p>
+            A comprehensive view of a single proposal. Shows all submitted fields, the complete approval status
+            timeline, the budget breakdown, and context-sensitive action buttons. For example, a GS user will see
+            <em>Approve / Reject</em> buttons, while a coordinator viewing their own approved event will see
+            <em>Submit Report</em>.
+        </p>
+
+        <h2>Submit Report — <code>submitreport.html</code></h2>
+        <p>
+            A focused form pre-loaded with the event title. Coordinators fill in attendee count, actual expenditure,
+            event highlights, and a Google Drive link. A prominent green submit button sends the report directly
+            to the SA Office.
+        </p>
+
+        <h2>Finance Dashboard — <code>faculty_finance.html</code></h2>
+        <p>
+            Exclusive to the Finance Office role. Shows board-wise budget summaries and a list of events with
+            submitted bills that are pending financial settlement. Each entry has a <em>Settle Funds</em> button
+            that, when clicked, marks the event as financially closed.
+        </p>
+
+        <h2>Past Events — <code>pastevents.html</code></h2>
+        <p>
+            A filterable history of all events in the system. Data is scoped by role — coordinators see only their
+            club's events, while GS and Faculty see their board, and SA/VP/President see everything.
+        </p>
+
+        <div class="page-footer">SGMS — Student Gymkhana Management System &nbsp;|&nbsp; IIIT Guwahati</div>
+    </div>
+
+
+    <!-- ══════════════════════════════════════════
+     APPENDIX A — API REFERENCE
+════════════════════════════════════════════ -->
+    <div class="page chapter">
+        <div class="chapter-number">Appendix A</div>
+        <h1 class="chapter-title">API Quick Reference</h1>
+        <div class="chapter-rule"></div>
+
+        <p>
+            The SGMS backend exposes a RESTful API running on <strong>http://localhost:8080</strong>. The following
+            table lists the most commonly used endpoints. All requests that require user identity pass the user ID
+            as an <code>Authorization</code> header.
+        </p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Method</th>
+                    <th>Endpoint</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>GET</td>
+                    <td>/api/events</td>
+                    <td>Retrieve all event proposals (role-scoped)</td>
+                </tr>
+                <tr>
+                    <td>GET</td>
+                    <td>/api/events/{id}</td>
+                    <td>Retrieve details of a specific proposal</td>
+                </tr>
+                <tr>
+                    <td>POST</td>
+                    <td>/api/events</td>
+                    <td>Submit a new event proposal</td>
+                </tr>
+                <tr>
+                    <td>PUT</td>
+                    <td>/api/events/{id}/approve</td>
+                    <td>Approve a proposal at the current level</td>
+                </tr>
+                <tr>
+                    <td>PUT</td>
+                    <td>/api/events/{id}/reject</td>
+                    <td>Reject a proposal and return it to coordinator</td>
+                </tr>
+                <tr>
+                    <td>POST</td>
+                    <td>/api/events/{id}/report</td>
+                    <td>Submit a post-event report</td>
+                </tr>
+                <tr>
+                    <td>POST</td>
+                    <td>/api/events/{id}/settle</td>
+                    <td>Submit bill settlement request</td>
+                </tr>
+                <tr>
+                    <td>GET</td>
+                    <td>/api/finance/settlements</td>
+                    <td>Retrieve pending settlements (Finance Office)</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="page-footer">SGMS — Student Gymkhana Management System &nbsp;|&nbsp; IIIT Guwahati</div>
+    </div>
+
+
+    <!-- ══════════════════════════════════════════
+     APPENDIX B — TROUBLESHOOTING
+════════════════════════════════════════════ -->
+    <div class="page chapter">
+        <div class="chapter-number">Appendix B</div>
+        <h1 class="chapter-title">Troubleshooting Guide</h1>
+        <div class="chapter-rule"></div>
+
+        <p>
+            If you encounter any issues while setting up or using SGMS, refer to the table below for the most common
+            problems and their solutions.
+        </p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Problem</th>
+                    <th>Likely Cause</th>
+                    <th>Solution</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Backend fails to start</td>
+                    <td>MySQL service is not running</td>
+                    <td>Start the MySQL service before running the backend</td>
+                </tr>
+                <tr>
+                    <td>"Access denied for user 'root'"</td>
+                    <td>Incorrect password in <code>application.properties</code></td>
+                    <td>Update the <code>spring.datasource.password</code> field with your actual MySQL root password
+                    </td>
+                </tr>
+                <tr>
+                    <td>Frontend shows no data / loading spinner stuck</td>
+                    <td>Backend is not running or not on port 8080</td>
+                    <td>Start the backend first and confirm it is listening on port 8080</td>
+                </tr>
+                <tr>
+                    <td>CORS error in browser console</td>
+                    <td>Frontend not served from expected origin</td>
+                    <td>Use VS Code Live Server or serve from localhost; avoid opening HTML as a bare file:</td>
+                </tr>
+                <tr>
+                    <td>Login doesn't redirect / session lost</td>
+                    <td>Browser blocking sessionStorage on file:// protocol</td>
+                    <td>Open the app through a local server (e.g., Live Server extension in VS Code)</td>
+                </tr>
+                <tr>
+                    <td>"Settle Funds" button not appearing</td>
+                    <td>Proposal not yet in REPORT_SUBMITTED state</td>
+                    <td>The coordinator must submit the post-event report before the Finance Office can settle funds
+                    </td>
+                </tr>
+                <tr>
+                    <td>Maven build fails on first run</td>
+                    <td>Poor internet connection during dependency download</td>
+                    <td>Ensure stable internet and re-run; Maven caches dependencies after the first successful download
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <br><br>
+
+
+
+        <div
+            style="margin-top: 80px; text-align: center; color: #999; font-family: 'Source Sans 3', sans-serif; font-size: 10pt;">
+            <em>End of Document</em><br><br>
+            SGMS Version 1.0 &nbsp;·&nbsp; Students' Gymkhana Council &nbsp;·&nbsp; IIIT Guwahati &nbsp;·&nbsp; April
+            2026
+        </div>
+
+        <div class="page-footer">SGMS — Student Gymkhana Management System &nbsp;|&nbsp; IIIT Guwahati</div>
+    </div>
+
+</body>
+
+</html>
